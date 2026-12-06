@@ -1,58 +1,189 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# GigsHub API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+REST API backend untuk **GigsHub**, aplikasi Android pendamping konser dan pemesanan tiket. Backend ini menyediakan
+autentikasi JWT serta data event, lineup artis, kategori tiket, pemesanan tiket, dan ulasan yang dikonsumsi oleh
+aplikasi Android (Kotlin + Jetpack Compose).
 
-## About Laravel
+Proyek Akhir mata kuliah **Pengembangan Aplikasi Mobile 2026**
+Mayzi Try Hardi Putra (0254)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Repositori aplikasi Android: [0254_GigsHub](https://github.com/Mayzihardiputra/0254_GigsHub)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+| Komponen      | Teknologi                                                      |
+|---------------|----------------------------------------------------------------|
+| Framework     | Laravel 13 (PHP 8.3)                                           |
+| Database      | MySQL 8 (InnoDB, utf8mb4) via Laragon                          |
+| Autentikasi   | JWT (`php-open-source-saver/jwt-auth`): Access Token + Refresh Token |
+| ORM           | Eloquent                                                       |
+| Pengujian     | PHPUnit (feature test)                                         |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Peran Pengguna
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **USER**: penonton konser. Menjelajahi event, memesan tiket, membayar (simulasi), dan menulis ulasan.
+- **ORGANIZER**: penyelenggara. Mengelola event, lineup, dan kategori tiket, serta melakukan check-in E-Ticket.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Peran dipilih saat registrasi dan disertakan sebagai klaim `role` di dalam Access Token.
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Cara Menjalankan
+
+### Prasyarat
+- Laragon (PHP 8.3+, MySQL 8, Composer) dalam keadaan **Start All**
+- Database kosong bernama `gigshub_db` (`utf8mb4_unicode_ci`)
+
+### Langkah instalasi
 
 ```bash
-composer require laravel/boost --dev
+git clone https://github.com/Mayzihardiputra/0254_API_GigsHub.git
+cd 0254_API_GigsHub
 
-php artisan boost:install
+composer install
+cp .env.example .env          # Windows: copy .env.example .env
+
+php artisan key:generate
+php artisan jwt:secret
+
+php artisan migrate --seed    # membuat 6 tabel + data demo
+php artisan serve             # http://127.0.0.1:8000
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Konfigurasi database default di `.env` (sesuai Laragon):
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=gigshub_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Akses dari aplikasi Android
 
-## Code of Conduct
+| Perangkat                  | Base URL                              |
+|----------------------------|---------------------------------------|
+| Emulator Android Studio    | `http://10.0.2.2:8000/api/`           |
+| HP fisik (Wi-Fi yang sama) | `http://<IP-laptop>:8000/api/`, jalankan `php artisan serve --host=0.0.0.0` |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Akun demo (dari seeder)
 
-## Security Vulnerabilities
+| Peran     | Email                    | Kata sandi    |
+|-----------|--------------------------|---------------|
+| Organizer | `organizer@gigshub.test` | `password123` |
+| User      | `budi@gmail.com`         | `password123` |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Akun ini hanya untuk pengujian lokal.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Format Respons
+
+Seluruh endpoint mengembalikan JSON dengan format seragam:
+
+```json
+{ "success": true, "message": "Login berhasil.", "data": { } }
+```
+
+```json
+{ "success": false, "message": "Data yang dikirim tidak valid.", "errors": { "email": ["..."] } }
+```
+
+| Kode | Arti                                                      |
+|------|-----------------------------------------------------------|
+| 200  | Berhasil                                                  |
+| 201  | Data berhasil dibuat                                      |
+| 401  | Token tidak ada / tidak valid / kedaluwarsa, atau login gagal |
+| 403  | Peran tidak memiliki akses ke endpoint                    |
+| 404  | Data atau endpoint tidak ditemukan                        |
+| 409  | Konflik data (misal email sudah terdaftar)                |
+| 422  | Validasi input gagal                                      |
+
+Endpoint terproteksi memerlukan header:
+
+```
+Authorization: Bearer <access_token>
+Accept: application/json
+```
+
+---
+
+## Endpoint
+
+### Autentikasi (tersedia)
+
+| Method | Endpoint             | Akses           | Keterangan |
+|--------|----------------------|-----------------|------------|
+| POST   | `/api/auth/register` | Publik          | Registrasi akun dengan `nama`, `email`, `no_telepon`, `password`, `password_confirmation`, dan `role` (`USER`/`ORGANIZER`). |
+| POST   | `/api/auth/login`    | Publik          | Login dengan `email` dan `password`. Mengembalikan `access_token` (60 menit), `refresh_token` (7 hari), dan data user. |
+| POST   | `/api/auth/refresh`  | Publik          | Kirim `refresh_token` untuk mendapat pasangan token baru. Refresh token lama langsung tidak berlaku (rotasi). |
+| POST   | `/api/auth/logout`   | User, Organizer | Mencabut refresh token dan menonaktifkan access token. |
+| GET    | `/api/auth/me`       | User, Organizer | Profil pengguna yang sedang login. |
+
+Contoh login:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/auth/login \
+  -H "Accept: application/json" -H "Content-Type: application/json" \
+  -d '{"email":"budi@gmail.com","password":"password123"}'
+```
+
+### Fitur CRUDS (dalam pengembangan)
+
+| Modul          | Endpoint utama                                                        |
+|----------------|-----------------------------------------------------------------------|
+| Event          | `/api/events`, `/api/organizer/events`                                |
+| Lineup         | `/api/events/{id}/lineups`, `/api/organizer/lineups`                  |
+| Kategori Tiket | `/api/events/{id}/ticket-categories`, `/api/organizer/ticket-categories` |
+| Pesanan Tiket  | `/api/orders`, `/api/orders/{id}/pay`, `/api/orders/{id}/cancel`, `/api/organizer/orders/check-in` |
+| Ulasan         | `/api/reviews`, `/api/reviews/me`, `/api/organizer/events/{id}/reviews` |
+
+---
+
+## Struktur Database
+
+Enam tabel utama (detail kolom tersedia pada dokumen SRS, Kamus Data):
+
+| Tabel               | Primary Key         | Relasi |
+|---------------------|---------------------|--------|
+| `users`             | `id_user`           | 1:N ke `events` (sebagai organizer), `orders`, `reviews` |
+| `events`            | `id_event`          | N:1 ke `users`; 1:N ke `lineups`, `ticket_categories`, `reviews` |
+| `lineups`           | `id_lineup`         | N:1 ke `events` |
+| `ticket_categories` | `id_kategori_tiket` | N:1 ke `events`; 1:N ke `orders` |
+| `orders`            | `id_order`          | N:1 ke `users` dan `ticket_categories` |
+| `reviews`           | `id_review`         | N:1 ke `users` dan `events`; satu ulasan per user per event |
+
+Aturan bisnis penting ditegakkan dengan CHECK constraint MySQL, misalnya `harga >= 0`, `terjual <= kuota`,
+`maks_per_pesanan` 1-10, dan `rating` 1-5.
+
+---
+
+## Struktur Folder Penting
+
+```
+app/
+├── Http/
+│   ├── Controllers/Api/    # Controller REST API
+│   ├── Middleware/         # EnsureRole (RBAC: role:ORGANIZER / role:USER)
+│   └── Requests/           # Validasi input (FormRequest)
+├── Models/                 # Eloquent: User, Event, Lineup, TicketCategory, Order, Review
+├── Services/               # RefreshTokenService (penerbitan, validasi, rotasi refresh token)
+└── Support/                # ApiResponse (format JSON seragam)
+database/
+├── migrations/             # Skema 6 tabel sesuai SRS
+└── seeders/                # Data demo
+routes/api.php              # Daftar endpoint
+tests/Feature/              # Feature test API
+```
+
+## Menjalankan Test
+
+```bash
+php artisan test
+```
+
+Test memakai SQLite in-memory, jadi tidak menyentuh database `gigshub_db`.
