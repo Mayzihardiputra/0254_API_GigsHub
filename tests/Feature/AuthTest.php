@@ -61,6 +61,26 @@ class AuthTest extends TestCase
             ->assertJsonValidationErrors(['email', 'password', 'role']);
     }
 
+    public function test_register_rejects_symbols_in_nama_email_and_phone(): void
+    {
+        $this->postJson('/api/auth/register', $this->registerPayload([
+            'nama' => 'Budi!#$%',
+            'email' => 'budi#$%^@gmail.com',
+            'no_telepon' => '+6281234567',
+        ]))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['nama', 'email', 'no_telepon']);
+    }
+
+    public function test_register_accepts_common_name_and_email_formats(): void
+    {
+        $this->postJson('/api/auth/register', $this->registerPayload([
+            'nama' => "M. Rizki Al-Fatih",
+            'email' => 'm.rizki_al-fatih@gmail.com',
+            'no_telepon' => '081234567890',
+        ]))->assertCreated();
+    }
+
     public function test_login_returns_tokens_and_role(): void
     {
         $this->postJson('/api/auth/register', $this->registerPayload(['role' => 'ORGANIZER']));
