@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Event;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // {event} pada route hanya menemukan event yang belum di-soft-delete (is_active = TRUE);
+        // event yang sudah dihapus menghasilkan 404 "Data tidak ditemukan." (NFR-09).
+        Route::bind('event', fn (string $value) => Event::whereKey($value)->where('is_active', true)->firstOrFail());
     }
 }

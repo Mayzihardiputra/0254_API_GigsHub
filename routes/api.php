@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\EventController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,5 +17,18 @@ Route::prefix('auth')->group(function () {
     Route::middleware('auth:api')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
         Route::get('me', [AuthController::class, 'me']);
+    });
+});
+
+Route::middleware('auth:api')->group(function () {
+    // Event: katalog & detail untuk semua pengguna login, kelola event khusus Organizer (FR-11 s.d. FR-17).
+    Route::get('events', [EventController::class, 'index']);
+    Route::get('events/{event}', [EventController::class, 'show']);
+
+    Route::middleware('role:'.User::ROLE_ORGANIZER)->group(function () {
+        Route::get('organizer/events', [EventController::class, 'mine']);
+        Route::post('events', [EventController::class, 'store']);
+        Route::put('events/{event}', [EventController::class, 'update']);
+        Route::delete('events/{event}', [EventController::class, 'destroy']);
     });
 });

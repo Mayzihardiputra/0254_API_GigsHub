@@ -5,9 +5,25 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Event extends Model
 {
+    public const DRAFT = 'DRAFT';
+    public const PUBLISHED = 'PUBLISHED';
+    public const SELESAI = 'SELESAI';
+    public const DIBATALKAN = 'DIBATALKAN';
+
+    public const STATUSES = [self::DRAFT, self::PUBLISHED, self::SELESAI, self::DIBATALKAN];
+
+    /** Transisi status yang diizinkan (FR-15): DRAFT → PUBLISHED → SELESAI, atau PUBLISHED → DIBATALKAN. */
+    public const STATUS_TRANSITIONS = [
+        self::DRAFT => [self::DRAFT, self::PUBLISHED],
+        self::PUBLISHED => [self::PUBLISHED, self::SELESAI, self::DIBATALKAN],
+        self::SELESAI => [self::SELESAI],
+        self::DIBATALKAN => [self::DIBATALKAN],
+    ];
+
     protected $primaryKey = 'id_event';
 
     protected $fillable = [
@@ -42,5 +58,24 @@ class Event extends Model
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class, 'id_event', 'id_event');
+    }
+
+    /** Pesanan pada seluruh kategori tiket event ini (events → ticket_categories → orders). */
+    public function orders(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            Order::class, TicketCategory::class,
+            'id_event', 'id_kategori_tiket', 'id_event', 'id_kategori_tiket'
+        );
+    }
+
+    public function isOwnedBy(?User $user): bool
+    {
+        return $user !== null && $user->id_user === $this->id_organizer;
+    }
+
+    public function canTransitionTo(string $status): bool
+    {
+        return in_array($status, self::STATUS_TRANSITIONS[$this->status] ?? [], true);
     }
 }
