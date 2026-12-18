@@ -159,6 +159,21 @@ class EventTest extends TestCase
         $this->getJson('/api/events?q=tidak-ada')->assertOk()->assertJsonCount(0, 'data.items');
     }
 
+    public function test_catalog_filters_list_genres_and_cities_of_published_events_only(): void
+    {
+        $this->makeEvent($this->organizer, ['genre' => 'Rock', 'kota' => 'Jakarta']);
+        $this->makeEvent($this->organizer, ['judul' => 'Rock Lagi', 'genre' => 'Rock', 'kota' => 'Jakarta']);
+        $this->makeEvent($this->otherOrganizer, ['genre' => 'Jazz', 'kota' => 'Bandung']);
+        $this->makeEvent($this->organizer, ['genre' => 'Pop', 'kota' => 'Bali', 'status' => Event::DRAFT]);
+        $this->makeEvent($this->organizer, ['genre' => 'EDM', 'kota' => 'Medan', 'is_active' => false]);
+
+        $this->actingAs($this->penonton, 'api')
+            ->getJson('/api/events/filters')
+            ->assertOk()
+            ->assertJsonPath('data.genres', ['Jazz', 'Rock'])
+            ->assertJsonPath('data.kota', ['Bandung', 'Jakarta']);
+    }
+
     public function test_organizer_list_shows_own_events_in_all_statuses(): void
     {
         $this->makeEvent($this->organizer);

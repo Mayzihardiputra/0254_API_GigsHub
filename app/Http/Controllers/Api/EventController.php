@@ -41,6 +41,20 @@ class EventController extends Controller
         return $this->paginate($this->search($query, $filters['q'] ?? null));
     }
 
+    /**
+     * GET /api/events/filters — pilihan filter katalog (FR-17): genre dan kota yang dimiliki event PUBLISHED,
+     * sehingga aplikasi hanya menampilkan filter yang benar-benar memiliki hasil.
+     */
+    public function filters(): JsonResponse
+    {
+        $published = Event::query()->where('is_active', true)->where('status', Event::PUBLISHED);
+
+        return ApiResponse::success([
+            'genres' => (clone $published)->distinct()->orderBy('genre')->pluck('genre')->values(),
+            'kota' => (clone $published)->distinct()->orderBy('kota')->pluck('kota')->values(),
+        ]);
+    }
+
     /** GET /api/organizer/events?q=&status=&page= — seluruh event milik Organizer login (FR-13, FR-17). */
     public function mine(Request $request): JsonResponse
     {

@@ -25,6 +25,8 @@ Route::prefix('auth')->group(function () {
 Route::middleware('auth:api')->group(function () {
     // Event: katalog & detail untuk semua pengguna login, kelola event khusus Organizer (FR-11 s.d. FR-17).
     Route::get('events', [EventController::class, 'index']);
+    // Didaftarkan sebelum events/{event} agar "filters" tidak dianggap sebagai id event.
+    Route::get('events/filters', [EventController::class, 'filters']);
     Route::get('events/{event}', [EventController::class, 'show']);
 
     // Lineup: rundown untuk semua pengguna login (FR-21, FR-24).
