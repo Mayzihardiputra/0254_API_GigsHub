@@ -48,7 +48,7 @@ cp .env.example .env          # Windows: copy .env.example .env
 php artisan key:generate
 php artisan jwt:secret
 
-php artisan migrate --seed    # membuat 6 tabel + data demo
+php artisan migrate --seed    # membuat 6 tabel + data demo (tanggal event mengikuti waktu saat ini)
 php artisan serve             # http://127.0.0.1:8000
 ```
 
@@ -100,7 +100,7 @@ Seluruh endpoint mengembalikan JSON dengan format seragam:
 | 401  | Token tidak ada / tidak valid / kedaluwarsa, atau login gagal |
 | 403  | Peran tidak memiliki akses ke endpoint                    |
 | 404  | Data atau endpoint tidak ditemukan                        |
-| 409  | Konflik data (misal email sudah terdaftar)                |
+| 409  | Konflik data (misal email sudah terdaftar, atau data yang sudah memiliki pesanan dihapus) |
 | 422  | Validasi input gagal                                      |
 
 Endpoint terproteksi memerlukan header:
@@ -132,10 +132,47 @@ curl -X POST http://127.0.0.1:8000/api/auth/login \
   -d '{"email":"budi@gmail.com","password":"password123"}'
 ```
 
-### Fitur CRUDS (dalam pengembangan)
+### Event (tersedia)
+
+| Method | Endpoint                  | Akses           | Keterangan |
+|--------|---------------------------|-----------------|------------|
+| GET    | `/api/events`             | User, Organizer | Katalog event `PUBLISHED`. Query: `q` (judul, venue, kota, nama artis), `genre`, `kota`, `page` (10 per halaman). |
+| GET    | `/api/events/filters`     | User, Organizer | Pilihan filter katalog: daftar `genres` dan `kota` dari event yang dipublikasikan. |
+| GET    | `/api/events/{id}`        | User, Organizer | Detail event beserta lineup dan kategori tiket. Pemilik event melihat seluruh data, pengguna lain hanya event `PUBLISHED` dan kategori yang aktif. |
+| GET    | `/api/organizer/events`   | Organizer       | Event milik Organizer login. Query: `q`, `status` (`DRAFT`/`PUBLISHED`/`SELESAI`/`DIBATALKAN`), `page`. |
+| POST   | `/api/events`             | Organizer       | Tambah event. |
+| PUT    | `/api/events/{id}`        | Organizer       | Ubah event milik sendiri. |
+| DELETE | `/api/events/{id}`        | Organizer       | Hapus event (soft delete). Ditolak `409` bila event memiliki pesanan aktif; ubah status menjadi `DIBATALKAN`. |
+
+### Lineup (tersedia)
+
+| Method | Endpoint                   | Akses           | Keterangan |
+|--------|----------------------------|-----------------|------------|
+| GET    | `/api/events/{id}/lineups` | User, Organizer | Rundown event, urut waktu tampil. Query: `q` (nama artis atau genre), `panggung`. |
+| POST   | `/api/events/{id}/lineups` | Organizer       | Tambah lineup. Jadwal harus berada dalam waktu event dan tidak bentrok dengan lineup lain pada panggung yang sama. |
+| PUT    | `/api/lineups/{id}`        | Organizer       | Ubah lineup. |
+| DELETE | `/api/lineups/{id}`        | Organizer       | Hapus lineup. Ditolak `409` bila event sudah `SELESAI`. |
+
+### Kategori Tiket (tersedia)
+
+| Method | Endpoint                             | Akses           | Keterangan |
+|--------|--------------------------------------|-----------------|------------|
+| GET    | `/api/events/{id}/ticket-categories` | User, Organizer | Kategori tiket urut harga termurah, lengkap dengan `sisa_kuota` dan `status_penjualan` (`BELUM_DIJUAL`/`DIJUAL`/`HABIS`/`DITUTUP`). Query: `q`, `status`. Pengguna selain pemilik event hanya melihat kategori aktif. |
+| POST   | `/api/events/{id}/ticket-categories` | Organizer       | Tambah kategori. Nama unik per event, `maks_per_pesanan` 1-10, dan akhir penjualan tidak boleh melewati waktu mulai event. |
+| PUT    | `/api/ticket-categories/{id}`        | Organizer       | Ubah kategori. Kuota tidak boleh lebih kecil dari tiket terjual, dan harga tidak dapat diubah bila sudah ada pesanan. `is_active = false` menyembunyikan kategori dari penonton. |
+| DELETE | `/api/ticket-categories/{id}`        | Organizer       | Hapus kategori. Ditolak `409` bila sudah memiliki pesanan; nonaktifkan penjualannya saja. |
+
+Seluruh endpoint kelola (POST, PUT, DELETE) hanya dapat dipakai oleh Organizer pemilik event; Organizer lain
+mendapat `403`.
+
+### Fitur dalam pengembangan
 
 | Modul          | Endpoint utama                                                        |
 |----------------|-----------------------------------------------------------------------|
+| Pesanan Tiket  | `/api/orders`, `/api/orders/{id}/pay`, `/api/orders/{id}/cancel`, `/api/organizer/orders/check-in` |
+| Ulasan         | `/api/reviews`, `/api/reviews/me`, `/api/organizer/events/{id}/reviews` |
+
+----------------|-----------------------------------------------------------------------|
 | Event          | `/api/events`, `/api/organizer/events`                                |
 | Lineup         | `/api/events/{id}/lineups`, `/api/organizer/lineups`                  |
 | Kategori Tiket | `/api/events/{id}/ticket-categories`, `/api/organizer/ticket-categories` |
@@ -169,7 +206,8 @@ app/
 ├── Http/
 │   ├── Controllers/Api/    # Controller REST API
 │   ├── Middleware/         # EnsureRole (RBAC: role:ORGANIZER / role:USER)
-│   └── Requests/           # Validasi input (FormRequest)
+│   ├── Requests/           # Validasi input dan aturan bisnis (FormRequest)
+│   └── Resources/          # Format JSON Event, Lineup, dan Kategori Tiket
 ├── Models/                 # Eloquent: User, Event, Lineup, TicketCategory, Order, Review
 ├── Services/               # RefreshTokenService (penerbitan, validasi, rotasi refresh token)
 └── Support/                # ApiResponse (format JSON seragam)
