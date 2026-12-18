@@ -74,6 +74,12 @@ class Event extends Model
         return $user !== null && $user->id_user === $this->id_organizer;
     }
 
+    /** Event DRAFT hanya terlihat oleh pemiliknya; status lain terlihat oleh semua pengguna login. */
+    public function isVisibleTo(?User $user): bool
+    {
+        return $this->status !== self::DRAFT || $this->isOwnedBy($user);
+    }
+
     public function canTransitionTo(string $status): bool
     {
         return in_array($status, self::STATUS_TRANSITIONS[$this->status] ?? [], true);

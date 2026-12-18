@@ -62,14 +62,13 @@ class EventController extends Controller
     /** GET /api/events/{event} — detail event beserta lineup, kategori tiket, dan rating (FR-14). */
     public function show(Request $request, Event $event): JsonResponse
     {
-        $isOwner = $event->isOwnedBy($request->user('api'));
+        $user = $request->user('api');
 
-        // Event DRAFT hanya terlihat oleh pemiliknya.
-        if ($event->status === Event::DRAFT && ! $isOwner) {
+        if (! $event->isVisibleTo($user)) {
             return ApiResponse::error('Data tidak ditemukan.', 404);
         }
 
-        return ApiResponse::success($this->detail($event, $isOwner));
+        return ApiResponse::success($this->detail($event, $event->isOwnedBy($user)));
     }
 
     /** POST /api/events — Create event (FR-11, FR-12). */

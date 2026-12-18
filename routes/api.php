@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\LineupController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -25,10 +26,18 @@ Route::middleware('auth:api')->group(function () {
     Route::get('events', [EventController::class, 'index']);
     Route::get('events/{event}', [EventController::class, 'show']);
 
+    // Lineup: rundown untuk semua pengguna login (FR-21, FR-24).
+    Route::get('events/{event}/lineups', [LineupController::class, 'index']);
+
     Route::middleware('role:'.User::ROLE_ORGANIZER)->group(function () {
         Route::get('organizer/events', [EventController::class, 'mine']);
         Route::post('events', [EventController::class, 'store']);
         Route::put('events/{event}', [EventController::class, 'update']);
         Route::delete('events/{event}', [EventController::class, 'destroy']);
+
+        // Kelola lineup pada event milik Organizer login (FR-19, FR-20, FR-22, FR-23).
+        Route::post('events/{event}/lineups', [LineupController::class, 'store']);
+        Route::put('lineups/{lineup}', [LineupController::class, 'update']);
+        Route::delete('lineups/{lineup}', [LineupController::class, 'destroy']);
     });
 });
