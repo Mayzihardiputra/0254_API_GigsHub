@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\LineupController;
+use App\Http\Controllers\Api\TicketCategoryController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,9 @@ Route::middleware('auth:api')->group(function () {
     // Lineup: rundown untuk semua pengguna login (FR-21, FR-24).
     Route::get('events/{event}/lineups', [LineupController::class, 'index']);
 
+    // Kategori tiket: daftar beserta status penjualan (FR-27, FR-30, FR-31).
+    Route::get('events/{event}/ticket-categories', [TicketCategoryController::class, 'index']);
+
     Route::middleware('role:'.User::ROLE_ORGANIZER)->group(function () {
         Route::get('organizer/events', [EventController::class, 'mine']);
         Route::post('events', [EventController::class, 'store']);
@@ -39,5 +43,10 @@ Route::middleware('auth:api')->group(function () {
         Route::post('events/{event}/lineups', [LineupController::class, 'store']);
         Route::put('lineups/{lineup}', [LineupController::class, 'update']);
         Route::delete('lineups/{lineup}', [LineupController::class, 'destroy']);
+
+        // Kelola kategori tiket pada event milik Organizer login (FR-25, FR-26, FR-28, FR-29).
+        Route::post('events/{event}/ticket-categories', [TicketCategoryController::class, 'store']);
+        Route::put('ticket-categories/{category}', [TicketCategoryController::class, 'update']);
+        Route::delete('ticket-categories/{category}', [TicketCategoryController::class, 'destroy']);
     });
 });

@@ -17,26 +17,14 @@ class TicketCategoryResource extends JsonResource
             'harga' => (float) $this->harga,
             'kuota' => $this->kuota,
             'terjual' => $this->terjual,
-            'sisa_kuota' => max(0, $this->kuota - $this->terjual),
+            'sisa_kuota' => $this->sisaKuota(),
             'maks_per_pesanan' => $this->maks_per_pesanan,
             'mulai_jual' => $this->mulai_jual?->format('Y-m-d H:i:s'),
             'akhir_jual' => $this->akhir_jual?->format('Y-m-d H:i:s'),
             'deskripsi' => $this->deskripsi,
             'is_active' => $this->is_active,
+            // Label untuk tombol Beli (FR-31): BELUM_DIJUAL, DIJUAL, HABIS, atau DITUTUP.
             'status_penjualan' => $this->statusPenjualan(),
         ];
-    }
-
-    /** Label status penjualan (SRS Fitur 4): BELUM_DIJUAL, DIJUAL, HABIS, atau DITUTUP. */
-    private function statusPenjualan(): string
-    {
-        $now = now();
-
-        return match (true) {
-            ! $this->is_active || $now->greaterThan($this->akhir_jual) => 'DITUTUP',
-            $this->terjual >= $this->kuota => 'HABIS',
-            $now->lessThan($this->mulai_jual) => 'BELUM_DIJUAL',
-            default => 'DIJUAL',
-        };
     }
 }

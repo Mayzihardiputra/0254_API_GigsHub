@@ -8,6 +8,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TicketCategory extends Model
 {
+    public const BELUM_DIJUAL = 'BELUM_DIJUAL';
+    public const DIJUAL = 'DIJUAL';
+    public const HABIS = 'HABIS';
+    public const DITUTUP = 'DITUTUP';
+
+    public const STATUS_PENJUALAN = [self::BELUM_DIJUAL, self::DIJUAL, self::HABIS, self::DITUTUP];
+
     protected $table = 'ticket_categories';
 
     protected $primaryKey = 'id_kategori_tiket';
@@ -38,5 +45,23 @@ class TicketCategory extends Model
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class, 'id_kategori_tiket', 'id_kategori_tiket');
+    }
+
+    public function sisaKuota(): int
+    {
+        return max(0, $this->kuota - $this->terjual);
+    }
+
+    /** Label status penjualan (SRS Fitur 4): BELUM_DIJUAL, DIJUAL, HABIS, atau DITUTUP. */
+    public function statusPenjualan(): string
+    {
+        $now = now();
+
+        return match (true) {
+            ! $this->is_active || $now->greaterThan($this->akhir_jual) => self::DITUTUP,
+            $this->terjual >= $this->kuota => self::HABIS,
+            $now->lessThan($this->mulai_jual) => self::BELUM_DIJUAL,
+            default => self::DIJUAL,
+        };
     }
 }
