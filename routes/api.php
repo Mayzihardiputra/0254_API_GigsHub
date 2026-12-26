@@ -3,7 +3,9 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\LineupController;
+use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\TicketCategoryController;
+use App\Http\Middleware\ExpireOverdueOrders;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -22,7 +24,7 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-Route::middleware('auth:api')->group(function () {
+Route::middleware(['auth:api', ExpireOverdueOrders::class])->group(function () {
     // Event: katalog & detail untuk semua pengguna login, kelola event khusus Organizer (FR-11 s.d. FR-17).
     Route::get('events', [EventController::class, 'index']);
     // Didaftarkan sebelum events/{event} agar "filters" tidak dianggap sebagai id event.
@@ -34,6 +36,16 @@ Route::middleware('auth:api')->group(function () {
 
     // Kategori tiket: daftar beserta status penjualan (FR-27, FR-30, FR-31).
     Route::get('events/{event}/ticket-categories', [TicketCategoryController::class, 'index']);
+
+    // Pesanan tiket milik User login (FR-32 s.d. FR-39).
+    Route::middleware('role:'.User::ROLE_USER)->group(function () {
+        Route::get('orders', [OrderController::class, 'index']);
+        Route::post('orders', [OrderController::class, 'store']);
+        Route::get('orders/{order}', [OrderController::class, 'show']);
+        Route::patch('orders/{order}/pay', [OrderController::class, 'pay']);
+        Route::patch('orders/{order}/cancel', [OrderController::class, 'cancel']);
+        Route::delete('orders/{order}', [OrderController::class, 'destroy']);
+    });
 
     Route::middleware('role:'.User::ROLE_ORGANIZER)->group(function () {
         Route::get('organizer/events', [EventController::class, 'mine']);

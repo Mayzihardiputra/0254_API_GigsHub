@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -11,6 +12,8 @@ class Order extends Model
     public const LUNAS = 'LUNAS';
     public const DIBATALKAN = 'DIBATALKAN';
     public const KEDALUWARSA = 'KEDALUWARSA';
+
+    public const STATUSES = [self::MENUNGGU_PEMBAYARAN, self::LUNAS, self::DIBATALKAN, self::KEDALUWARSA];
 
     protected $primaryKey = 'id_order';
 
@@ -41,5 +44,21 @@ class Order extends Model
     public function ticketCategory(): BelongsTo
     {
         return $this->belongsTo(TicketCategory::class, 'id_kategori_tiket', 'id_kategori_tiket');
+    }
+
+    /** Pesanan yang belum dibayar padahal batas pembayarannya sudah lewat (FR-37). */
+    public function scopeOverdue(Builder $query): void
+    {
+        $query->where('status_order', self::MENUNGGU_PEMBAYARAN)->where('batas_pembayaran', '<=', now());
+    }
+
+    public function isOverdue(): bool
+    {
+        return $this->status_order === self::MENUNGGU_PEMBAYARAN && now()->greaterThanOrEqualTo($this->batas_pembayaran);
+    }
+
+    public function isOwnedBy(?User $user): bool
+    {
+        return $user !== null && $user->id_user === $this->id_user;
     }
 }

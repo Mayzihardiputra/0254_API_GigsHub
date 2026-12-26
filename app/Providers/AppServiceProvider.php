@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Event;
 use App\Models\Lineup;
+use App\Models\Order;
 use App\Models\TicketCategory;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
@@ -32,6 +33,9 @@ class AppServiceProvider extends ServiceProvider
             ->whereHas('event', fn ($q) => $q->where('is_active', true))
             ->with('event')
             ->firstOrFail());
+
+        // Pesanan yang sudah dihapus dari riwayat (is_hidden = TRUE) tidak dapat diakses lagi (FR-38).
+        Route::bind('order', fn (string $value) => Order::whereKey($value)->where('is_hidden', false)->firstOrFail());
 
         Route::bind('category', fn (string $value) => TicketCategory::whereKey($value)
             ->whereHas('event', fn ($q) => $q->where('is_active', true))
