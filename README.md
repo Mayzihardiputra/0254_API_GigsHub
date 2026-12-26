@@ -79,6 +79,11 @@ DB_PASSWORD=
 
 Akun ini hanya untuk pengujian lokal.
 
+Data demo untuk mencoba fitur:
+
+- **Check-in**: E-Ticket `ETK-7F3A9C21` milik Budi pada event Jakarta Rock Night 2026.
+- **Ulasan**: Budi memiliki tiket event Yogyakarta Indie Night yang sudah selesai dan belum diulas.
+
 ---
 
 ## Format Respons
@@ -98,9 +103,9 @@ Seluruh endpoint mengembalikan JSON dengan format seragam:
 | 200  | Berhasil                                                  |
 | 201  | Data berhasil dibuat                                      |
 | 401  | Token tidak ada / tidak valid / kedaluwarsa, atau login gagal |
-| 403  | Peran tidak memiliki akses ke endpoint                    |
+| 403  | Peran tidak memiliki akses ke endpoint, atau data milik pengguna lain |
 | 404  | Data atau endpoint tidak ditemukan                        |
-| 409  | Konflik data (misal email sudah terdaftar, atau data yang sudah memiliki pesanan dihapus) |
+| 409  | Konflik data (misal email sudah terdaftar, kuota tiket tidak cukup, atau E-Ticket sudah dipakai) |
 | 422  | Validasi input gagal                                      |
 
 Endpoint terproteksi memerlukan header:
@@ -165,19 +170,34 @@ curl -X POST http://127.0.0.1:8000/api/auth/login \
 Seluruh endpoint kelola (POST, PUT, DELETE) hanya dapat dipakai oleh Organizer pemilik event; Organizer lain
 mendapat `403`.
 
-### Fitur dalam pengembangan
+### Pesanan Tiket (tersedia)
 
-| Modul          | Endpoint utama                                                        |
-|----------------|-----------------------------------------------------------------------|
-| Pesanan Tiket  | `/api/orders`, `/api/orders/{id}/pay`, `/api/orders/{id}/cancel`, `/api/organizer/orders/check-in` |
-| Ulasan         | `/api/reviews`, `/api/reviews/me`, `/api/organizer/events/{id}/reviews` |
+| Method | Endpoint                             | Akses     | Keterangan |
+|--------|--------------------------------------|-----------|------------|
+| POST   | `/api/orders`                        | User      | Pesan tiket dengan `id_kategori_tiket` dan `jumlah_tiket`. Kuota langsung dipesan dan batas pembayaran 30 menit. Ditolak `409` bila tiket tidak sedang dijual atau kuota tidak cukup. |
+| GET    | `/api/orders`                        | User      | Riwayat pesanan sendiri, terbaru lebih dulu. Query: `q` (kode pesanan atau judul event), `status` (`MENUNGGU_PEMBAYARAN`/`LUNAS`/`DIBATALKAN`/`KEDALUWARSA`), `page`. |
+| GET    | `/api/orders/{id}`                   | User      | Detail pesanan sendiri, termasuk `kode_eticket` bila `LUNAS`. |
+| PATCH  | `/api/orders/{id}/pay`               | User      | Pembayaran simulasi. Status menjadi `LUNAS` dan kode E-Ticket diterbitkan. |
+| PATCH  | `/api/orders/{id}/cancel`            | User      | Batalkan pesanan yang belum dibayar; kuota dikembalikan. |
+| DELETE | `/api/orders/{id}`                   | User      | Hapus pesanan `DIBATALKAN` atau `KEDALUWARSA` dari riwayat. Pesanan lain ditolak `409`. |
+| GET    | `/api/organizer/events/{id}/orders`  | Organizer | Pesanan pada event milik sendiri beserta `ringkasan` penjualan. Query: `q` (kode pesanan atau nama pemesan), `status`, `status_checkin` (`BELUM`/`SUDAH`), `page`. |
+| PATCH  | `/api/organizer/orders/check-in`     | Organizer | Check-in dengan `kode_eticket`, opsional `id_event` agar E-Ticket event lain ditolak. `404` bila kode tidak ditemukan, `409` bila sudah dipakai. |
+| GET    | `/api/organizer/summary`             | Organizer | Ringkasan Dashboard: `jumlah_event`, `tiket_terjual`, `pendapatan`, dan `tiket_checkin` dari pesanan `LUNAS`. |
 
-----------------|-----------------------------------------------------------------------|
-| Event          | `/api/events`, `/api/organizer/events`                                |
-| Lineup         | `/api/events/{id}/lineups`, `/api/organizer/lineups`                  |
-| Kategori Tiket | `/api/events/{id}/ticket-categories`, `/api/organizer/ticket-categories` |
-| Pesanan Tiket  | `/api/orders`, `/api/orders/{id}/pay`, `/api/orders/{id}/cancel`, `/api/organizer/orders/check-in` |
-| Ulasan         | `/api/reviews`, `/api/reviews/me`, `/api/organizer/events/{id}/reviews` |
+Pesanan yang melewati batas pembayaran otomatis menjadi `KEDALUWARSA` dan kuotanya dikembalikan. Pemeriksaan ini
+berjalan pada setiap permintaan ke endpoint selain autentikasi, sehingga Laravel Scheduler tidak perlu dijalankan. Perubahan
+kuota memakai transaksi dengan penguncian baris agar tiket terjual tidak melebihi kuota.
+
+### Ulasan (tersedia)
+
+| Method | Endpoint                             | Akses     | Keterangan |
+|--------|--------------------------------------|-----------|------------|
+| GET    | `/api/events/{id}/reviews`           | User      | Ulasan event beserta `rating_rata_rata`, `jumlah_ulasan`, `ulasan_saya`, dan `boleh_mengulas`. Query: `q` (isi komentar), `rating` (1-5), `page`. |
+| POST   | `/api/events/{id}/reviews`           | User      | Tulis ulasan dengan `rating` (1-5) dan `komentar` (10-500 karakter). `403` bila tidak memiliki tiket `LUNAS`; `409` bila event belum dimulai, dibatalkan, atau sudah pernah diulas. |
+| GET    | `/api/reviews/me`                    | User      | Seluruh ulasan milik sendiri. Query: `q`, `rating`, `page`. |
+| PUT    | `/api/reviews/{id}`                  | User      | Ubah ulasan sendiri. |
+| DELETE | `/api/reviews/{id}`                  | User      | Hapus ulasan sendiri. |
+| GET    | `/api/organizer/events/{id}/reviews` | Organizer | Ulasan pada event milik sendiri. Query: `q`, `rating`, `page`. |
 
 ---
 
@@ -205,11 +225,12 @@ Aturan bisnis penting ditegakkan dengan CHECK constraint MySQL, misalnya `harga 
 app/
 ├── Http/
 │   ├── Controllers/Api/    # Controller REST API
-│   ├── Middleware/         # EnsureRole (RBAC: role:ORGANIZER / role:USER)
+│   ├── Middleware/         # EnsureRole (RBAC: role:ORGANIZER / role:USER), ExpireOverdueOrders
 │   ├── Requests/           # Validasi input dan aturan bisnis (FormRequest)
-│   └── Resources/          # Format JSON Event, Lineup, dan Kategori Tiket
+│   └── Resources/          # Format JSON Event, Lineup, Kategori Tiket, Pesanan, dan Ulasan
+├── Exceptions/             # OrderConflictException (penolakan 409 pada pesanan)
 ├── Models/                 # Eloquent: User, Event, Lineup, TicketCategory, Order, Review
-├── Services/               # RefreshTokenService (penerbitan, validasi, rotasi refresh token)
+├── Services/               # OrderService (pesanan, kuota, check-in), RefreshTokenService (rotasi refresh token)
 └── Support/                # ApiResponse (format JSON seragam)
 database/
 ├── migrations/             # Skema 6 tabel sesuai SRS
