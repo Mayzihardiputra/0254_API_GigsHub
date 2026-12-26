@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\LineupController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\OrganizerOrderController;
+use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\TicketCategoryController;
 use App\Http\Middleware\ExpireOverdueOrders;
 use App\Models\User;
@@ -38,7 +39,7 @@ Route::middleware(['auth:api', ExpireOverdueOrders::class])->group(function () {
     // Kategori tiket: daftar beserta status penjualan (FR-27, FR-30, FR-31).
     Route::get('events/{event}/ticket-categories', [TicketCategoryController::class, 'index']);
 
-    // Pesanan tiket milik User login (FR-32 s.d. FR-39).
+    // Pesanan tiket milik User login (FR-32 s.d. FR-39) dan ulasan event.
     Route::middleware('role:'.User::ROLE_USER)->group(function () {
         Route::get('orders', [OrderController::class, 'index']);
         Route::post('orders', [OrderController::class, 'store']);
@@ -46,6 +47,13 @@ Route::middleware(['auth:api', ExpireOverdueOrders::class])->group(function () {
         Route::patch('orders/{order}/pay', [OrderController::class, 'pay']);
         Route::patch('orders/{order}/cancel', [OrderController::class, 'cancel']);
         Route::delete('orders/{order}', [OrderController::class, 'destroy']);
+
+        // Ulasan event oleh pemilik tiket (FR-42 s.d. FR-47).
+        Route::get('events/{event}/reviews', [ReviewController::class, 'index']);
+        Route::post('events/{event}/reviews', [ReviewController::class, 'store']);
+        Route::get('reviews/me', [ReviewController::class, 'mine']);
+        Route::put('reviews/{review}', [ReviewController::class, 'update']);
+        Route::delete('reviews/{review}', [ReviewController::class, 'destroy']);
     });
 
     Route::middleware('role:'.User::ROLE_ORGANIZER)->group(function () {
@@ -67,5 +75,8 @@ Route::middleware(['auth:api', ExpireOverdueOrders::class])->group(function () {
         // Pesanan masuk dan check-in E-Ticket pada event milik Organizer login (FR-34, FR-40, FR-41).
         Route::get('organizer/events/{event}/orders', [OrganizerOrderController::class, 'index']);
         Route::patch('organizer/orders/check-in', [OrganizerOrderController::class, 'checkIn']);
+
+        // Ulasan pada event milik Organizer login (FR-47).
+        Route::get('organizer/events/{event}/reviews', [ReviewController::class, 'indexForOrganizer']);
     });
 });

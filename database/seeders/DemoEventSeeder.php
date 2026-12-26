@@ -3,12 +3,14 @@
 namespace Database\Seeders;
 
 use App\Models\Event;
+use App\Models\Order;
 use App\Models\TicketCategory;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /**
- * Event PUBLISHED tambahan agar katalog, pencarian, dan filter genre/kota punya variasi data saat demo.
+ * Event PUBLISHED tambahan agar katalog, pencarian, dan filter genre/kota punya variasi data saat demo,
+ * serta satu event yang sudah selesai agar Budi dapat mencoba menulis ulasan (FR-42).
  *
  * Aman dijalankan berulang pada database yang sudah berisi data
  * (php artisan db:seed --class=DemoEventSeeder): event dengan judul yang sama tidak dibuat dua kali.
@@ -52,6 +54,60 @@ class DemoEventSeeder extends Seeder
             ['Early Bird', 350000, 100, 100, 'Harga spesial untuk pembeli pertama.'],
             ['Regular', 500000, 1500, 0, 'Akses seluruh area festival.'],
         ]);
+
+        $this->createFinishedEvent($organizer);
+    }
+
+    /** Event minggu lalu yang sudah dihadiri Budi (tiket LUNAS dan sudah check-in), tetapi belum diulas. */
+    private function createFinishedEvent(User $organizer): void
+    {
+        $budi = User::where('email', 'budi@gmail.com')->first();
+        if (! $budi || Event::where('judul', 'Yogyakarta Indie Night')->exists()) {
+            return;
+        }
+
+        $mulai = now()->subWeek()->setTime(19, 0);
+        $event = Event::create([
+            'id_organizer' => $organizer->id_user,
+            'judul' => 'Yogyakarta Indie Night',
+            'deskripsi' => 'Malam musik indie bersama band-band lokal Yogyakarta.',
+            'genre' => 'Indie',
+            'nama_venue' => 'Jogja Expo Center',
+            'kota' => 'Yogyakarta',
+            'alamat_venue' => 'Jl. Raya Janti, Banguntapan, Bantul',
+            'tanggal_mulai' => $mulai,
+            'tanggal_selesai' => $mulai->copy()->setTime(23, 0),
+            'status' => Event::SELESAI,
+        ]);
+
+        $regular = TicketCategory::create([
+            'id_event' => $event->id_event,
+            'nama_kategori' => 'Regular',
+            'harga' => 150000,
+            'kuota' => 500,
+            'terjual' => 1,
+            'maks_per_pesanan' => 5,
+            'mulai_jual' => $mulai->copy()->subWeeks(4)->setTime(10, 0),
+            'akhir_jual' => $mulai->copy()->subDay()->setTime(23, 59),
+            'deskripsi' => 'Area festival.',
+        ]);
+
+        $tanggalBayar = $mulai->copy()->subWeeks(2)->setTime(20, 10);
+        $order = Order::create([
+            'kode_order' => 'GH-DEMO-INDIE',
+            'id_user' => $budi->id_user,
+            'id_kategori_tiket' => $regular->id_kategori_tiket,
+            'jumlah_tiket' => 1,
+            'harga_satuan' => $regular->harga,
+            'total_harga' => $regular->harga,
+            'status_order' => Order::LUNAS,
+            'batas_pembayaran' => $tanggalBayar->copy()->addMinutes(20),
+            'tanggal_bayar' => $tanggalBayar,
+            'kode_eticket' => 'ETK-1D1E0A7B',
+            'status_checkin' => Order::CHECKIN_SUDAH,
+            'waktu_checkin' => $mulai->copy()->subMinutes(25),
+        ]);
+        $order->update(['kode_order' => sprintf('GH-%s-%04d', $tanggalBayar->format('Ymd'), $order->id_order)]);
     }
 
     /** @param array<int, array{0: string, 1: int, 2: int, 3: int, 4: string}> $kategori */
