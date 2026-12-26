@@ -105,6 +105,44 @@ class OrderService
         });
     }
 
+    /**
+     * Check-in E-Ticket pada event milik Organizer (FR-40). Mengembalikan null bila kode tidak ditemukan pada
+     * event miliknya, sehingga E-Ticket Organizer lain tidak bisa dibedakan dari kode yang salah.
+     *
+     * @param  int|null  $idEvent  event yang sedang dibuka; E-Ticket event lain ditolak agar tidak salah pintu
+     */
+    public function checkIn(User $organizer, string $kodeETicket, ?int $idEvent = null): ?Order
+    {
+        return DB::transaction(function () use ($organizer, $kodeETicket, $idEvent) {
+            // Dikunci agar kode yang sama tidak bisa dipakai masuk di dua pintu secara bersamaan.
+            $order = Order::query()->where('kode_eticket', $kodeETicket)->lockForUpdate()->first();
+            $event = $order?->ticketCategory->event;
+
+            if ($order === null || ! $event->isOwnedBy($organizer)) {
+                return null;
+            }
+
+            if ($idEvent !== null && $event->id_event !== $idEvent) {
+                throw new OrderConflictException("E-Ticket ini untuk event lain: {$event->judul}.");
+            }
+            if ($event->status === Event::DIBATALKAN) {
+                throw new OrderConflictException('Event sudah dibatalkan sehingga check-in tidak dapat dilakukan.');
+            }
+            if ($order->status_order !== Order::LUNAS) {
+                throw new OrderConflictException('Pesanan belum lunas sehingga check-in tidak dapat dilakukan.');
+            }
+            if ($order->status_checkin === Order::CHECKIN_SUDAH) {
+                throw new OrderConflictException(
+                    "E-Ticket sudah dipakai check-in pada {$order->waktu_checkin->format('d-m-Y H:i')}."
+                );
+            }
+
+            $order->update(['status_checkin' => Order::CHECKIN_SUDAH, 'waktu_checkin' => now()]);
+
+            return $order;
+        });
+    }
+
     /** Mengubah semua pesanan yang melewati batas pembayaran menjadi KEDALUWARSA (FR-37). */
     public function expireOverdue(): void
     {

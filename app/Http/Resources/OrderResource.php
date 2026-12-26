@@ -35,6 +35,8 @@ class OrderResource extends JsonResource
             'status_checkin' => $this->status_checkin,
             'waktu_checkin' => $this->waktu_checkin?->format('Y-m-d H:i:s'),
             'tanggal_pesan' => $this->created_at?->format('Y-m-d H:i:s'),
+            // Hanya disertakan untuk Organizer (daftar pesanan event dan hasil check-in).
+            'nama_pemesan' => $this->whenLoaded('user', fn () => $this->user->nama),
             'kategori_tiket' => [
                 'id_kategori_tiket' => $category->id_kategori_tiket,
                 'nama_kategori' => $category->nama_kategori,

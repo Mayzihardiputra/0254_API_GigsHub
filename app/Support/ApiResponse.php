@@ -16,9 +16,10 @@ class ApiResponse
     }
 
     /**
-     * Respons daftar berhalaman (NFR-05): data = { items, current_page, last_page, per_page, total }.
+     * Respons daftar berhalaman (NFR-05): data = { items, current_page, last_page, per_page, total },
+     * ditambah isi $extra bila ada.
      */
-    public static function paginated(LengthAwarePaginator $paginator, array $items, string $message = 'OK'): JsonResponse
+    public static function paginated(LengthAwarePaginator $paginator, array $items, string $message = 'OK', array $extra = []): JsonResponse
     {
         return self::success([
             'items' => $items,
@@ -26,6 +27,7 @@ class ApiResponse
             'last_page' => $paginator->lastPage(),
             'per_page' => $paginator->perPage(),
             'total' => $paginator->total(),
+            ...$extra,
         ], $message);
     }
 

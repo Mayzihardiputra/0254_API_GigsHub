@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\LineupController;
 use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\OrganizerOrderController;
 use App\Http\Controllers\Api\TicketCategoryController;
 use App\Http\Middleware\ExpireOverdueOrders;
 use App\Models\User;
@@ -62,5 +63,9 @@ Route::middleware(['auth:api', ExpireOverdueOrders::class])->group(function () {
         Route::post('events/{event}/ticket-categories', [TicketCategoryController::class, 'store']);
         Route::put('ticket-categories/{category}', [TicketCategoryController::class, 'update']);
         Route::delete('ticket-categories/{category}', [TicketCategoryController::class, 'destroy']);
+
+        // Pesanan masuk dan check-in E-Ticket pada event milik Organizer login (FR-34, FR-40, FR-41).
+        Route::get('organizer/events/{event}/orders', [OrganizerOrderController::class, 'index']);
+        Route::patch('organizer/orders/check-in', [OrganizerOrderController::class, 'checkIn']);
     });
 });

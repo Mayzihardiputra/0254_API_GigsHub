@@ -15,6 +15,11 @@ class Order extends Model
 
     public const STATUSES = [self::MENUNGGU_PEMBAYARAN, self::LUNAS, self::DIBATALKAN, self::KEDALUWARSA];
 
+    public const CHECKIN_BELUM = 'BELUM';
+    public const CHECKIN_SUDAH = 'SUDAH';
+
+    public const STATUSES_CHECKIN = [self::CHECKIN_BELUM, self::CHECKIN_SUDAH];
+
     protected $primaryKey = 'id_order';
 
     protected $fillable = [
