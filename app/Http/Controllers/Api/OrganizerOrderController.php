@@ -9,6 +9,7 @@ use App\Models\Event;
 use App\Models\Order;
 use App\Services\OrderService;
 use App\Support\ApiResponse;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -20,6 +21,21 @@ use Illuminate\Validation\Rule;
 class OrganizerOrderController extends Controller
 {
     private const PER_PAGE = 10;
+
+    /** GET /api/organizer/summary — ringkasan seluruh event aktif milik Organizer login untuk Dasbor. */
+    public function dashboard(Request $request): JsonResponse
+    {
+        $events = Event::query()
+            ->where('id_organizer', $request->user('api')->id_user)
+            ->where('is_active', true);
+
+        $orders = Order::query()->whereHas(
+            'ticketCategory',
+            fn ($q) => $q->whereIn('id_event', (clone $events)->select('id_event'))
+        );
+
+        return ApiResponse::success(['jumlah_event' => $events->count(), ...$this->summary($orders)]);
+    }
 
     /**
      * GET /api/organizer/events/{event}/orders?q=&status=&status_checkin=&page= (FR-34, FR-41).
@@ -56,7 +72,7 @@ class OrganizerOrderController extends Controller
         return ApiResponse::paginated(
             $page,
             OrderResource::collection($page->getCollection())->resolve(),
-            extra: ['ringkasan' => $this->summary($event)]
+            extra: ['ringkasan' => $this->summary($event->orders())]
         );
     }
 
@@ -80,12 +96,12 @@ class OrganizerOrderController extends Controller
     }
 
     /**
-     * Ringkasan seluruh pesanan LUNAS pada event, tidak terpengaruh pencarian atau filter.
+     * Ringkasan pesanan LUNAS pada $orders, tidak terpengaruh pencarian atau filter.
      * Check-in dihitung per tiket agar sebanding dengan tiket terjual.
      */
-    private function summary(Event $event): array
+    private function summary(Builder $orders): array
     {
-        $paid = fn () => $event->orders()->where('status_order', Order::LUNAS);
+        $paid = fn () => (clone $orders)->where('status_order', Order::LUNAS);
 
         return [
             'tiket_terjual' => (int) $paid()->sum('jumlah_tiket'),

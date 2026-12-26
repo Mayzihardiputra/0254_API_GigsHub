@@ -72,6 +72,9 @@ Route::middleware(['auth:api', ExpireOverdueOrders::class])->group(function () {
         Route::put('ticket-categories/{category}', [TicketCategoryController::class, 'update']);
         Route::delete('ticket-categories/{category}', [TicketCategoryController::class, 'destroy']);
 
+        // Ringkasan Dasbor Organizer: jumlah event, tiket terjual, pendapatan, dan check-in.
+        Route::get('organizer/summary', [OrganizerOrderController::class, 'dashboard']);
+
         // Pesanan masuk dan check-in E-Ticket pada event milik Organizer login (FR-34, FR-40, FR-41).
         Route::get('organizer/events/{event}/orders', [OrganizerOrderController::class, 'index']);
         Route::patch('organizer/orders/check-in', [OrganizerOrderController::class, 'checkIn']);

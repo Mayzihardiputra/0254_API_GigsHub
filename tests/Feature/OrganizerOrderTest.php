@@ -166,6 +166,37 @@ class OrganizerOrderTest extends TestCase
             ->assertOk()->assertJsonMissingPath('data.items.0.nama_pemesan')->assertJsonMissingPath('data.ringkasan');
     }
 
+    // ---------- Ringkasan Dasbor ----------
+
+    public function test_dashboard_summary_covers_all_own_active_events(): void
+    {
+        $jazz = $this->makeCategory($this->makeEvent('Bandung Jazz'));
+        $foreign = $this->makeCategory($this->makeEvent('Event Organizer Lain', $this->otherOrganizer));
+        $this->makeEvent('Event Terhapus')->update(['is_active' => false]);
+
+        $this->makeOrder($this->budi, 2, ['status_checkin' => Order::CHECKIN_SUDAH, 'waktu_checkin' => now()]);
+        $this->makeOrder($this->sari, 3, category: $jazz);
+        $this->makeOrder($this->sari, 4, ['status_order' => Order::MENUNGGU_PEMBAYARAN], $jazz);
+        $this->makeOrder($this->sari, 5, category: $foreign);
+
+        $this->actingAs($this->organizer, 'api')->getJson('/api/organizer/summary')
+            ->assertOk()
+            ->assertJsonPath('data', [
+                'jumlah_event' => 2, 'tiket_terjual' => 5, 'pendapatan' => 500000, 'tiket_checkin' => 2,
+            ]);
+    }
+
+    public function test_dashboard_summary_is_zero_for_new_organizer_and_closed_to_users(): void
+    {
+        $this->getJson('/api/organizer/summary')->assertUnauthorized();
+        $this->actingAs($this->budi, 'api')->getJson('/api/organizer/summary')->assertForbidden();
+        $this->actingAs($this->otherOrganizer, 'api')->getJson('/api/organizer/summary')
+            ->assertOk()
+            ->assertJsonPath('data', [
+                'jumlah_event' => 0, 'tiket_terjual' => 0, 'pendapatan' => 0, 'tiket_checkin' => 0,
+            ]);
+    }
+
     // ---------- Check-in ----------
 
     public function test_check_in_records_time_and_returns_buyer_data(): void
