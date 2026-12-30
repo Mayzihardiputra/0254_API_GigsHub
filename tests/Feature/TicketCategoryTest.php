@@ -62,7 +62,7 @@ class TicketCategoryTest extends TestCase
             'harga' => 750000,
             'kuota' => 200,
             'maks_per_pesanan' => 4,
-            'mulai_jual' => now()->subDay()->format('Y-m-d H:i:s'),
+            'mulai_jual' => today()->format('Y-m-d H:i:s'),
             'akhir_jual' => now()->addDays(29)->format('Y-m-d H:i:s'),
             'deskripsi' => 'Area depan panggung.',
         ], $override);
@@ -162,6 +162,17 @@ class TicketCategoryTest extends TestCase
         $this->postJson("/api/events/{$lain->id_event}/ticket-categories", $this->payload())->assertCreated();
     }
 
+    public function test_sale_cannot_start_before_today(): void
+    {
+        $this->actingAs($this->organizer, 'api');
+
+        foreach (['1990-01-01 10:00:00', today()->subMinute()->format('Y-m-d H:i:s')] as $mulai) {
+            $this->postJson($this->url(), $this->payload(['mulai_jual' => $mulai]))
+                ->assertStatus(422)
+                ->assertJsonPath('errors.mulai_jual.0', 'Mulai penjualan tidak boleh sebelum hari ini.');
+        }
+    }
+
     public function test_only_event_owner_can_create_ticket_category(): void
     {
         $this->actingAs($this->otherOrganizer, 'api')->postJson($this->url(), $this->payload())
@@ -228,6 +239,21 @@ class TicketCategoryTest extends TestCase
         $this->actingAs($this->otherOrganizer, 'api')
             ->putJson("/api/ticket-categories/{$category->id_kategori_tiket}", $this->payload())
             ->assertForbidden();
+    }
+
+    public function test_update_keeps_saved_past_sale_start_but_rejects_another_past_date(): void
+    {
+        $mulai = today()->subDays(10)->setTime(10, 0);
+        $category = $this->makeCategory(['mulai_jual' => $mulai->format('Y-m-d H:i:s')]);
+        $url = "/api/ticket-categories/{$category->id_kategori_tiket}";
+        $this->actingAs($this->organizer, 'api');
+
+        $this->putJson($url, $this->payload(['mulai_jual' => $mulai->format('Y-m-d H:i:s'), 'kuota' => 300]))
+            ->assertOk()
+            ->assertJsonPath('data.kuota', 300);
+        $this->putJson($url, $this->payload(['mulai_jual' => $mulai->addDay()->format('Y-m-d H:i:s')]))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('mulai_jual');
     }
 
     public function test_update_rejects_quota_below_sold_and_price_change_after_orders(): void

@@ -164,8 +164,8 @@ curl -X POST http://127.0.0.1:8000/api/auth/login \
 | Method | Endpoint                             | Akses           | Keterangan |
 |--------|--------------------------------------|-----------------|------------|
 | GET    | `/api/events/{id}/ticket-categories` | User, Organizer | Kategori tiket urut harga termurah, lengkap dengan `sisa_kuota` dan `status_penjualan` (`BELUM_DIJUAL`/`DIJUAL`/`HABIS`/`DITUTUP`). Query: `q`, `status`. Pengguna selain pemilik event hanya melihat kategori aktif. |
-| POST   | `/api/events/{id}/ticket-categories` | Organizer       | Tambah kategori. Nama unik per event tanpa simbol `!@#$%^&*()`, `maks_per_pesanan` 1-10, dan akhir penjualan tidak boleh melewati waktu mulai event. |
-| PUT    | `/api/ticket-categories/{id}`        | Organizer       | Ubah kategori. Kuota tidak boleh lebih kecil dari tiket terjual, dan harga tidak dapat diubah bila sudah ada pesanan. `is_active = false` menyembunyikan kategori dari penonton. |
+| POST   | `/api/events/{id}/ticket-categories` | Organizer       | Tambah kategori. Nama unik per event tanpa simbol `!@#$%^&*()`, `maks_per_pesanan` 1-10, mulai penjualan tidak boleh sebelum hari ini, dan akhir penjualan tidak boleh melewati waktu mulai event. |
+| PUT    | `/api/ticket-categories/{id}`        | Organizer       | Ubah kategori. Aturan mulai penjualan hanya berlaku bila waktunya diubah. Kuota tidak boleh lebih kecil dari tiket terjual, dan harga tidak dapat diubah bila sudah ada pesanan. `is_active = false` menyembunyikan kategori dari penonton. |
 | DELETE | `/api/ticket-categories/{id}`        | Organizer       | Hapus kategori. Ditolak `409` bila sudah memiliki pesanan; nonaktifkan penjualannya saja. |
 
 Seluruh endpoint kelola (POST, PUT, DELETE) hanya dapat dipakai oleh Organizer pemilik event; Organizer lain

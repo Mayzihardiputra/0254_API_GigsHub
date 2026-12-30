@@ -114,7 +114,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Registrasi berhasil, silakan login.\",\n  \"data\": {\n    \"id_user\": 4,\n    \"nama\": \"Akun Uji\",\n    \"email\": \"uji1798666257732@gigshub.test\",\n    \"no_telepon\": \"081234567899\",\n    \"role\": \"USER\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Registrasi berhasil, silakan login.\",\n  \"data\": {\n    \"id_user\": 4,\n    \"nama\": \"Akun Uji\",\n    \"email\": \"uji1798666712421@gigshub.test\",\n    \"no_telepon\": \"081234567899\",\n    \"role\": \"USER\"\n  }\n}"
             }
           ]
         },
@@ -419,7 +419,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Login berhasil.\",\n  \"data\": {\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 3600,\n    \"refresh_token\": \"<refresh_token>\",\n    \"refresh_expires_at\": \"2027-01-07T04:31:00+07:00\",\n    \"user\": {\n      \"id_user\": 1,\n      \"nama\": \"GigsHub Organizer\",\n      \"email\": \"organizer@gigshub.test\",\n      \"no_telepon\": \"081200000001\",\n      \"role\": \"ORGANIZER\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Login berhasil.\",\n  \"data\": {\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 3600,\n    \"refresh_token\": \"<refresh_token>\",\n    \"refresh_expires_at\": \"2027-01-07T04:38:33+07:00\",\n    \"user\": {\n      \"id_user\": 1,\n      \"nama\": \"GigsHub Organizer\",\n      \"email\": \"organizer@gigshub.test\",\n      \"no_telepon\": \"081200000001\",\n      \"role\": \"ORGANIZER\"\n    }\n  }\n}"
             }
           ]
         },
@@ -523,7 +523,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Login berhasil.\",\n  \"data\": {\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 3600,\n    \"refresh_token\": \"<refresh_token>\",\n    \"refresh_expires_at\": \"2027-01-07T04:31:02+07:00\",\n    \"user\": {\n      \"id_user\": 2,\n      \"nama\": \"Budi Santoso\",\n      \"email\": \"budi@gmail.com\",\n      \"no_telepon\": \"081234567890\",\n      \"role\": \"USER\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Login berhasil.\",\n  \"data\": {\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 3600,\n    \"refresh_token\": \"<refresh_token>\",\n    \"refresh_expires_at\": \"2027-01-07T04:38:34+07:00\",\n    \"user\": {\n      \"id_user\": 2,\n      \"nama\": \"Budi Santoso\",\n      \"email\": \"budi@gmail.com\",\n      \"no_telepon\": \"081234567890\",\n      \"role\": \"USER\"\n    }\n  }\n}"
             }
           ]
         },
@@ -809,7 +809,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Token diperbarui.\",\n  \"data\": {\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 3600,\n    \"refresh_token\": \"<refresh_token>\",\n    \"refresh_expires_at\": \"2027-01-07T04:31:04+07:00\",\n    \"user\": {\n      \"id_user\": 2,\n      \"nama\": \"Budi Santoso\",\n      \"email\": \"budi@gmail.com\",\n      \"no_telepon\": \"081234567890\",\n      \"role\": \"USER\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Token diperbarui.\",\n  \"data\": {\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 3600,\n    \"refresh_token\": \"<refresh_token>\",\n    \"refresh_expires_at\": \"2027-01-07T04:38:35+07:00\",\n    \"user\": {\n      \"id_user\": 2,\n      \"nama\": \"Budi Santoso\",\n      \"email\": \"budi@gmail.com\",\n      \"no_telepon\": \"081234567890\",\n      \"role\": \"USER\"\n    }\n  }\n}"
             }
           ]
         },
@@ -911,7 +911,7 @@
                   "const isi = {",
                   "    event_mulai: tanggal(30, '18:00'), event_selesai: tanggal(30, '23:00'),",
                   "    lineup_mulai: tanggal(30, '18:30'), lineup_selesai: tanggal(30, '19:30'),",
-                  "    jual_mulai: tanggal(-1, '10:00'), jual_akhir: tanggal(29, '23:00'),",
+                  "    jual_mulai: tanggal(0, '00:00'), jual_akhir: tanggal(29, '23:00'),",
                   "};",
                   "Object.keys(isi).forEach((k) => pm.collectionVariables.set(k, isi[k]));"
                 ]
@@ -2573,7 +2573,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Kategori tiket berhasil ditambahkan.\",\n  \"data\": {\n    \"id_kategori_tiket\": 9,\n    \"id_event\": 6,\n    \"nama_kategori\": \"Regular\",\n    \"harga\": 100000,\n    \"kuota\": 50,\n    \"terjual\": 0,\n    \"sisa_kuota\": 50,\n    \"maks_per_pesanan\": 5,\n    \"mulai_jual\": \"2026-12-30 10:00:00\",\n    \"akhir_jual\": \"2027-01-29 23:00:00\",\n    \"deskripsi\": \"Area festival.\",\n    \"is_active\": true,\n    \"status_penjualan\": \"DIJUAL\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Kategori tiket berhasil ditambahkan.\",\n  \"data\": {\n    \"id_kategori_tiket\": 9,\n    \"id_event\": 6,\n    \"nama_kategori\": \"Regular\",\n    \"harga\": 100000,\n    \"kuota\": 50,\n    \"terjual\": 0,\n    \"sisa_kuota\": 50,\n    \"maks_per_pesanan\": 5,\n    \"mulai_jual\": \"2026-12-31 00:00:00\",\n    \"akhir_jual\": \"2027-01-29 23:00:00\",\n    \"deskripsi\": \"Area festival.\",\n    \"is_active\": true,\n    \"status_penjualan\": \"DIJUAL\"\n  }\n}"
             }
           ]
         },
@@ -2795,7 +2795,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Kategori tiket berhasil ditambahkan.\",\n  \"data\": {\n    \"id_kategori_tiket\": 10,\n    \"id_event\": 6,\n    \"nama_kategori\": \"VIP\",\n    \"harga\": 250000,\n    \"kuota\": 50,\n    \"terjual\": 0,\n    \"sisa_kuota\": 50,\n    \"maks_per_pesanan\": 5,\n    \"mulai_jual\": \"2026-12-30 10:00:00\",\n    \"akhir_jual\": \"2027-01-29 23:00:00\",\n    \"deskripsi\": \"Area festival.\",\n    \"is_active\": true,\n    \"status_penjualan\": \"DIJUAL\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Kategori tiket berhasil ditambahkan.\",\n  \"data\": {\n    \"id_kategori_tiket\": 10,\n    \"id_event\": 6,\n    \"nama_kategori\": \"VIP\",\n    \"harga\": 250000,\n    \"kuota\": 50,\n    \"terjual\": 0,\n    \"sisa_kuota\": 50,\n    \"maks_per_pesanan\": 5,\n    \"mulai_jual\": \"2026-12-31 00:00:00\",\n    \"akhir_jual\": \"2027-01-29 23:00:00\",\n    \"deskripsi\": \"Area festival.\",\n    \"is_active\": true,\n    \"status_penjualan\": \"DIJUAL\"\n  }\n}"
             }
           ]
         },
@@ -2906,7 +2906,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": [\n    {\n      \"id_kategori_tiket\": 9,\n      \"id_event\": 6,\n      \"nama_kategori\": \"Regular\",\n      \"harga\": 100000,\n      \"kuota\": 50,\n      \"terjual\": 0,\n      \"sisa_kuota\": 50,\n      \"maks_per_pesanan\": 5,\n      \"mulai_jual\": \"2026-12-30 10:00:00\",\n      \"akhir_jual\": \"2027-01-29 23:00:00\",\n      \"deskripsi\": \"Area festival.\",\n      \"is_active\": true,\n      \"status_penjualan\": \"DIJUAL\"\n    },\n    {\n      \"id_kategori_tiket\": 10,\n      \"id_event\": 6,\n      \"nama_kategori\": \"VIP\",\n      \"harga\": 250000,\n      \"kuota\": 50,\n      \"terjual\": 0,\n      \"sisa_kuota\": 50,\n      \"maks_per_pesanan\": 5,\n      \"mulai_jual\": \"2026-12-30 10:00:00\",\n      \"akhir_jual\": \"2027-01-29 23:00:00\",\n      \"deskripsi\": \"Area festival.\",\n      \"is_active\": true,\n      \"status_penjualan\": \"DIJUAL\"\n    }\n  ]\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": [\n    {\n      \"id_kategori_tiket\": 9,\n      \"id_event\": 6,\n      \"nama_kategori\": \"Regular\",\n      \"harga\": 100000,\n      \"kuota\": 50,\n      \"terjual\": 0,\n      \"sisa_kuota\": 50,\n      \"maks_per_pesanan\": 5,\n      \"mulai_jual\": \"2026-12-31 00:00:00\",\n      \"akhir_jual\": \"2027-01-29 23:00:00\",\n      \"deskripsi\": \"Area festival.\",\n      \"is_active\": true,\n      \"status_penjualan\": \"DIJUAL\"\n    },\n    {\n      \"id_kategori_tiket\": 10,\n      \"id_event\": 6,\n      \"nama_kategori\": \"VIP\",\n      \"harga\": 250000,\n      \"kuota\": 50,\n      \"terjual\": 0,\n      \"sisa_kuota\": 50,\n      \"maks_per_pesanan\": 5,\n      \"mulai_jual\": \"2026-12-31 00:00:00\",\n      \"akhir_jual\": \"2027-01-29 23:00:00\",\n      \"deskripsi\": \"Area festival.\",\n      \"is_active\": true,\n      \"status_penjualan\": \"DIJUAL\"\n    }\n  ]\n}"
             }
           ]
         },
@@ -3015,7 +3015,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Kategori tiket berhasil diperbarui.\",\n  \"data\": {\n    \"id_kategori_tiket\": 9,\n    \"id_event\": 6,\n    \"nama_kategori\": \"Regular\",\n    \"harga\": 100000,\n    \"kuota\": 75,\n    \"terjual\": 0,\n    \"sisa_kuota\": 75,\n    \"maks_per_pesanan\": 5,\n    \"mulai_jual\": \"2026-12-30 10:00:00\",\n    \"akhir_jual\": \"2027-01-29 23:00:00\",\n    \"deskripsi\": \"Area festival.\",\n    \"is_active\": true,\n    \"status_penjualan\": \"DIJUAL\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Kategori tiket berhasil diperbarui.\",\n  \"data\": {\n    \"id_kategori_tiket\": 9,\n    \"id_event\": 6,\n    \"nama_kategori\": \"Regular\",\n    \"harga\": 100000,\n    \"kuota\": 75,\n    \"terjual\": 0,\n    \"sisa_kuota\": 75,\n    \"maks_per_pesanan\": 5,\n    \"mulai_jual\": \"2026-12-31 00:00:00\",\n    \"akhir_jual\": \"2027-01-29 23:00:00\",\n    \"deskripsi\": \"Area festival.\",\n    \"is_active\": true,\n    \"status_penjualan\": \"DIJUAL\"\n  }\n}"
             }
           ]
         },
@@ -3210,7 +3210,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Pesanan berhasil dibuat. Selesaikan pembayaran sebelum batas waktu.\",\n  \"data\": {\n    \"id_order\": 4,\n    \"kode_order\": \"GH-20261231-0004\",\n    \"jumlah_tiket\": 2,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 200000,\n    \"status_order\": \"MENUNGGU_PEMBAYARAN\",\n    \"batas_pembayaran\": \"2026-12-31 05:01:10\",\n    \"sisa_detik_pembayaran\": 1799,\n    \"tanggal_bayar\": null,\n    \"kode_eticket\": null,\n    \"status_checkin\": \"BELUM\",\n    \"waktu_checkin\": null,\n    \"tanggal_pesan\": \"2026-12-31 04:31:10\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Pesanan berhasil dibuat. Selesaikan pembayaran sebelum batas waktu.\",\n  \"data\": {\n    \"id_order\": 4,\n    \"kode_order\": \"GH-20261231-0004\",\n    \"jumlah_tiket\": 2,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 200000,\n    \"status_order\": \"MENUNGGU_PEMBAYARAN\",\n    \"batas_pembayaran\": \"2026-12-31 05:08:41\",\n    \"sisa_detik_pembayaran\": 1799,\n    \"tanggal_bayar\": null,\n    \"kode_eticket\": null,\n    \"status_checkin\": \"BELUM\",\n    \"waktu_checkin\": null,\n    \"tanggal_pesan\": \"2026-12-31 04:38:41\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
             }
           ]
         },
@@ -3434,7 +3434,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id_order\": 4,\n        \"kode_order\": \"GH-20261231-0004\",\n        \"jumlah_tiket\": 2,\n        \"harga_satuan\": 100000,\n        \"total_harga\": 200000,\n        \"status_order\": \"MENUNGGU_PEMBAYARAN\",\n        \"batas_pembayaran\": \"2026-12-31 05:01:10\",\n        \"sisa_detik_pembayaran\": 1799,\n        \"tanggal_bayar\": null,\n        \"kode_eticket\": null,\n        \"status_checkin\": \"BELUM\",\n        \"waktu_checkin\": null,\n        \"tanggal_pesan\": \"2026-12-31 04:31:10\",\n        \"kategori_tiket\": {\n          \"id_kategori_tiket\": 9,\n          \"nama_kategori\": \"Regular\"\n        },\n        \"event\": {\n          \"id_event\": 6,\n          \"judul\": \"Event Uji Postman Diubah\",\n          \"nama_venue\": \"Gedung Uji\",\n          \"kota\": \"Yogyakarta\",\n          \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n          \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n          \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n          \"poster_url\": null,\n          \"status\": \"PUBLISHED\"\n        }\n      }\n    ],\n    \"current_page\": 1,\n    \"last_page\": 1,\n    \"per_page\": 10,\n    \"total\": 1\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id_order\": 4,\n        \"kode_order\": \"GH-20261231-0004\",\n        \"jumlah_tiket\": 2,\n        \"harga_satuan\": 100000,\n        \"total_harga\": 200000,\n        \"status_order\": \"MENUNGGU_PEMBAYARAN\",\n        \"batas_pembayaran\": \"2026-12-31 05:08:41\",\n        \"sisa_detik_pembayaran\": 1798,\n        \"tanggal_bayar\": null,\n        \"kode_eticket\": null,\n        \"status_checkin\": \"BELUM\",\n        \"waktu_checkin\": null,\n        \"tanggal_pesan\": \"2026-12-31 04:38:41\",\n        \"kategori_tiket\": {\n          \"id_kategori_tiket\": 9,\n          \"nama_kategori\": \"Regular\"\n        },\n        \"event\": {\n          \"id_event\": 6,\n          \"judul\": \"Event Uji Postman Diubah\",\n          \"nama_venue\": \"Gedung Uji\",\n          \"kota\": \"Yogyakarta\",\n          \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n          \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n          \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n          \"poster_url\": null,\n          \"status\": \"PUBLISHED\"\n        }\n      }\n    ],\n    \"current_page\": 1,\n    \"last_page\": 1,\n    \"per_page\": 10,\n    \"total\": 1\n  }\n}"
             }
           ]
         },
@@ -3515,7 +3515,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"id_order\": 4,\n    \"kode_order\": \"GH-20261231-0004\",\n    \"jumlah_tiket\": 2,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 200000,\n    \"status_order\": \"MENUNGGU_PEMBAYARAN\",\n    \"batas_pembayaran\": \"2026-12-31 05:01:10\",\n    \"sisa_detik_pembayaran\": 1799,\n    \"tanggal_bayar\": null,\n    \"kode_eticket\": null,\n    \"status_checkin\": \"BELUM\",\n    \"waktu_checkin\": null,\n    \"tanggal_pesan\": \"2026-12-31 04:31:10\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"id_order\": 4,\n    \"kode_order\": \"GH-20261231-0004\",\n    \"jumlah_tiket\": 2,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 200000,\n    \"status_order\": \"MENUNGGU_PEMBAYARAN\",\n    \"batas_pembayaran\": \"2026-12-31 05:08:41\",\n    \"sisa_detik_pembayaran\": 1798,\n    \"tanggal_bayar\": null,\n    \"kode_eticket\": null,\n    \"status_checkin\": \"BELUM\",\n    \"waktu_checkin\": null,\n    \"tanggal_pesan\": \"2026-12-31 04:38:41\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
             }
           ]
         },
@@ -3601,7 +3601,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Pembayaran berhasil. E-Ticket sudah terbit.\",\n  \"data\": {\n    \"id_order\": 4,\n    \"kode_order\": \"GH-20261231-0004\",\n    \"jumlah_tiket\": 2,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 200000,\n    \"status_order\": \"LUNAS\",\n    \"batas_pembayaran\": \"2026-12-31 05:01:10\",\n    \"sisa_detik_pembayaran\": 0,\n    \"tanggal_bayar\": \"2026-12-31 04:31:11\",\n    \"kode_eticket\": \"ETK-18681CC3\",\n    \"status_checkin\": \"BELUM\",\n    \"waktu_checkin\": null,\n    \"tanggal_pesan\": \"2026-12-31 04:31:10\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Pembayaran berhasil. E-Ticket sudah terbit.\",\n  \"data\": {\n    \"id_order\": 4,\n    \"kode_order\": \"GH-20261231-0004\",\n    \"jumlah_tiket\": 2,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 200000,\n    \"status_order\": \"LUNAS\",\n    \"batas_pembayaran\": \"2026-12-31 05:08:41\",\n    \"sisa_detik_pembayaran\": 0,\n    \"tanggal_bayar\": \"2026-12-31 04:38:42\",\n    \"kode_eticket\": \"ETK-277B3668\",\n    \"status_checkin\": \"BELUM\",\n    \"waktu_checkin\": null,\n    \"tanggal_pesan\": \"2026-12-31 04:38:41\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
             }
           ]
         },
@@ -3872,7 +3872,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Pesanan berhasil dibuat. Selesaikan pembayaran sebelum batas waktu.\",\n  \"data\": {\n    \"id_order\": 5,\n    \"kode_order\": \"GH-20261231-0005\",\n    \"jumlah_tiket\": 1,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 100000,\n    \"status_order\": \"MENUNGGU_PEMBAYARAN\",\n    \"batas_pembayaran\": \"2026-12-31 05:01:11\",\n    \"sisa_detik_pembayaran\": 1799,\n    \"tanggal_bayar\": null,\n    \"kode_eticket\": null,\n    \"status_checkin\": \"BELUM\",\n    \"waktu_checkin\": null,\n    \"tanggal_pesan\": \"2026-12-31 04:31:11\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Pesanan berhasil dibuat. Selesaikan pembayaran sebelum batas waktu.\",\n  \"data\": {\n    \"id_order\": 5,\n    \"kode_order\": \"GH-20261231-0005\",\n    \"jumlah_tiket\": 1,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 100000,\n    \"status_order\": \"MENUNGGU_PEMBAYARAN\",\n    \"batas_pembayaran\": \"2026-12-31 05:08:43\",\n    \"sisa_detik_pembayaran\": 1799,\n    \"tanggal_bayar\": null,\n    \"kode_eticket\": null,\n    \"status_checkin\": \"BELUM\",\n    \"waktu_checkin\": null,\n    \"tanggal_pesan\": \"2026-12-31 04:38:43\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
             }
           ]
         },
@@ -3957,7 +3957,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Pesanan berhasil dibatalkan.\",\n  \"data\": {\n    \"id_order\": 5,\n    \"kode_order\": \"GH-20261231-0005\",\n    \"jumlah_tiket\": 1,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 100000,\n    \"status_order\": \"DIBATALKAN\",\n    \"batas_pembayaran\": \"2026-12-31 05:01:11\",\n    \"sisa_detik_pembayaran\": 0,\n    \"tanggal_bayar\": null,\n    \"kode_eticket\": null,\n    \"status_checkin\": \"BELUM\",\n    \"waktu_checkin\": null,\n    \"tanggal_pesan\": \"2026-12-31 04:31:11\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Pesanan berhasil dibatalkan.\",\n  \"data\": {\n    \"id_order\": 5,\n    \"kode_order\": \"GH-20261231-0005\",\n    \"jumlah_tiket\": 1,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 100000,\n    \"status_order\": \"DIBATALKAN\",\n    \"batas_pembayaran\": \"2026-12-31 05:08:43\",\n    \"sisa_detik_pembayaran\": 0,\n    \"tanggal_bayar\": null,\n    \"kode_eticket\": null,\n    \"status_checkin\": \"BELUM\",\n    \"waktu_checkin\": null,\n    \"tanggal_pesan\": \"2026-12-31 04:38:43\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
             }
           ]
         },
@@ -4262,7 +4262,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id_order\": 4,\n        \"kode_order\": \"GH-20261231-0004\",\n        \"jumlah_tiket\": 2,\n        \"harga_satuan\": 100000,\n        \"total_harga\": 200000,\n        \"status_order\": \"LUNAS\",\n        \"batas_pembayaran\": \"2026-12-31 05:01:10\",\n        \"sisa_detik_pembayaran\": 0,\n        \"tanggal_bayar\": \"2026-12-31 04:31:11\",\n        \"kode_eticket\": \"ETK-18681CC3\",\n        \"status_checkin\": \"BELUM\",\n        \"waktu_checkin\": null,\n        \"tanggal_pesan\": \"2026-12-31 04:31:10\",\n        \"nama_pemesan\": \"Budi Santoso\",\n        \"kategori_tiket\": {\n          \"id_kategori_tiket\": 9,\n          \"nama_kategori\": \"Regular\"\n        },\n        \"event\": {\n          \"id_event\": 6,\n          \"judul\": \"Event Uji Postman Diubah\",\n          \"nama_venue\": \"Gedung Uji\",\n          \"kota\": \"Yogyakarta\",\n          \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n          \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n          \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n          \"poster_url\": null,\n          \"status\": \"PUBLISHED\"\n        }\n      }\n    ],\n    \"current_page\": 1,\n    \"last_page\": 1,\n    \"per_page\": 10,\n    \"total\": 1,\n    \"ringkasan\": {\n      \"tiket_terjual\": 2,\n      \"pendapatan\": 200000,\n      \"tiket_checkin\": 0\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id_order\": 4,\n        \"kode_order\": \"GH-20261231-0004\",\n        \"jumlah_tiket\": 2,\n        \"harga_satuan\": 100000,\n        \"total_harga\": 200000,\n        \"status_order\": \"LUNAS\",\n        \"batas_pembayaran\": \"2026-12-31 05:08:41\",\n        \"sisa_detik_pembayaran\": 0,\n        \"tanggal_bayar\": \"2026-12-31 04:38:42\",\n        \"kode_eticket\": \"ETK-277B3668\",\n        \"status_checkin\": \"BELUM\",\n        \"waktu_checkin\": null,\n        \"tanggal_pesan\": \"2026-12-31 04:38:41\",\n        \"nama_pemesan\": \"Budi Santoso\",\n        \"kategori_tiket\": {\n          \"id_kategori_tiket\": 9,\n          \"nama_kategori\": \"Regular\"\n        },\n        \"event\": {\n          \"id_event\": 6,\n          \"judul\": \"Event Uji Postman Diubah\",\n          \"nama_venue\": \"Gedung Uji\",\n          \"kota\": \"Yogyakarta\",\n          \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n          \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n          \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n          \"poster_url\": null,\n          \"status\": \"PUBLISHED\"\n        }\n      }\n    ],\n    \"current_page\": 1,\n    \"last_page\": 1,\n    \"per_page\": 10,\n    \"total\": 1,\n    \"ringkasan\": {\n      \"tiket_terjual\": 2,\n      \"pendapatan\": 200000,\n      \"tiket_checkin\": 0\n    }\n  }\n}"
             }
           ]
         },
@@ -4373,7 +4373,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Check-in berhasil.\",\n  \"data\": {\n    \"id_order\": 4,\n    \"kode_order\": \"GH-20261231-0004\",\n    \"jumlah_tiket\": 2,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 200000,\n    \"status_order\": \"LUNAS\",\n    \"batas_pembayaran\": \"2026-12-31 05:01:10\",\n    \"sisa_detik_pembayaran\": 0,\n    \"tanggal_bayar\": \"2026-12-31 04:31:11\",\n    \"kode_eticket\": \"ETK-18681CC3\",\n    \"status_checkin\": \"SUDAH\",\n    \"waktu_checkin\": \"2026-12-31 04:31:12\",\n    \"tanggal_pesan\": \"2026-12-31 04:31:10\",\n    \"nama_pemesan\": \"Budi Santoso\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Check-in berhasil.\",\n  \"data\": {\n    \"id_order\": 4,\n    \"kode_order\": \"GH-20261231-0004\",\n    \"jumlah_tiket\": 2,\n    \"harga_satuan\": 100000,\n    \"total_harga\": 200000,\n    \"status_order\": \"LUNAS\",\n    \"batas_pembayaran\": \"2026-12-31 05:08:41\",\n    \"sisa_detik_pembayaran\": 0,\n    \"tanggal_bayar\": \"2026-12-31 04:38:42\",\n    \"kode_eticket\": \"ETK-277B3668\",\n    \"status_checkin\": \"SUDAH\",\n    \"waktu_checkin\": \"2026-12-31 04:38:45\",\n    \"tanggal_pesan\": \"2026-12-31 04:38:41\",\n    \"nama_pemesan\": \"Budi Santoso\",\n    \"kategori_tiket\": {\n      \"id_kategori_tiket\": 9,\n      \"nama_kategori\": \"Regular\"\n    },\n    \"event\": {\n      \"id_event\": 6,\n      \"judul\": \"Event Uji Postman Diubah\",\n      \"nama_venue\": \"Gedung Uji\",\n      \"kota\": \"Yogyakarta\",\n      \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n      \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n      \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n      \"poster_url\": null,\n      \"status\": \"PUBLISHED\"\n    }\n  }\n}"
             }
           ]
         },
@@ -4482,7 +4482,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": false,\n  \"message\": \"E-Ticket sudah dipakai check-in pada 31-12-2026 04:31.\"\n}"
+              "body": "{\n  \"success\": false,\n  \"message\": \"E-Ticket sudah dipakai check-in pada 31-12-2026 04:38.\"\n}"
             }
           ]
         },
@@ -4932,7 +4932,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Ulasan berhasil dikirim.\",\n  \"data\": {\n    \"id_review\": 2,\n    \"id_event\": 5,\n    \"rating\": 4,\n    \"komentar\": \"Suasananya asyik dan suaranya jernih.\",\n    \"nama_pengulas\": \"Budi Santoso\",\n    \"tanggal_ulasan\": \"2026-12-31 04:31:13\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Ulasan berhasil dikirim.\",\n  \"data\": {\n    \"id_review\": 2,\n    \"id_event\": 5,\n    \"rating\": 4,\n    \"komentar\": \"Suasananya asyik dan suaranya jernih.\",\n    \"nama_pengulas\": \"Budi Santoso\",\n    \"tanggal_ulasan\": \"2026-12-31 04:38:46\"\n  }\n}"
             }
           ]
         },
@@ -5166,7 +5166,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id_review\": 2,\n        \"id_event\": 5,\n        \"rating\": 4,\n        \"komentar\": \"Suasananya asyik dan suaranya jernih.\",\n        \"nama_pengulas\": \"Budi Santoso\",\n        \"tanggal_ulasan\": \"2026-12-31 04:31:13\"\n      },\n      {\n        \"id_review\": 1,\n        \"id_event\": 5,\n        \"rating\": 5,\n        \"komentar\": \"Konsernya seru, sound system mantap!\",\n        \"nama_pengulas\": \"Siti Rahma\",\n        \"tanggal_ulasan\": \"2026-12-25 08:30:00\"\n      }\n    ],\n    \"current_page\": 1,\n    \"last_page\": 1,\n    \"per_page\": 10,\n    \"total\": 2,\n    \"rating_rata_rata\": 4.5,\n    \"jumlah_ulasan\": 2,\n    \"ulasan_saya\": {\n      \"id_review\": 2,\n      \"id_event\": 5,\n      \"rating\": 4,\n      \"komentar\": \"Suasananya asyik dan suaranya jernih.\",\n      \"nama_pengulas\": \"Budi Santoso\",\n      \"tanggal_ulasan\": \"2026-12-31 04:31:13\"\n    },\n    \"boleh_mengulas\": false\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id_review\": 2,\n        \"id_event\": 5,\n        \"rating\": 4,\n        \"komentar\": \"Suasananya asyik dan suaranya jernih.\",\n        \"nama_pengulas\": \"Budi Santoso\",\n        \"tanggal_ulasan\": \"2026-12-31 04:38:46\"\n      },\n      {\n        \"id_review\": 1,\n        \"id_event\": 5,\n        \"rating\": 5,\n        \"komentar\": \"Konsernya seru, sound system mantap!\",\n        \"nama_pengulas\": \"Siti Rahma\",\n        \"tanggal_ulasan\": \"2026-12-25 08:30:00\"\n      }\n    ],\n    \"current_page\": 1,\n    \"last_page\": 1,\n    \"per_page\": 10,\n    \"total\": 2,\n    \"rating_rata_rata\": 4.5,\n    \"jumlah_ulasan\": 2,\n    \"ulasan_saya\": {\n      \"id_review\": 2,\n      \"id_event\": 5,\n      \"rating\": 4,\n      \"komentar\": \"Suasananya asyik dan suaranya jernih.\",\n      \"nama_pengulas\": \"Budi Santoso\",\n      \"tanggal_ulasan\": \"2026-12-31 04:38:46\"\n    },\n    \"boleh_mengulas\": false\n  }\n}"
             }
           ]
         },
@@ -5287,7 +5287,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id_review\": 2,\n        \"id_event\": 5,\n        \"rating\": 4,\n        \"komentar\": \"Suasananya asyik dan suaranya jernih.\",\n        \"nama_pengulas\": \"Budi Santoso\",\n        \"tanggal_ulasan\": \"2026-12-31 04:31:13\",\n        \"event\": {\n          \"id_event\": 5,\n          \"judul\": \"Yogyakarta Indie Night\",\n          \"kota\": \"Yogyakarta\",\n          \"tanggal_mulai\": \"2026-12-24 19:00:00\",\n          \"poster_url\": null\n        }\n      }\n    ],\n    \"current_page\": 1,\n    \"last_page\": 1,\n    \"per_page\": 10,\n    \"total\": 1\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id_review\": 2,\n        \"id_event\": 5,\n        \"rating\": 4,\n        \"komentar\": \"Suasananya asyik dan suaranya jernih.\",\n        \"nama_pengulas\": \"Budi Santoso\",\n        \"tanggal_ulasan\": \"2026-12-31 04:38:46\",\n        \"event\": {\n          \"id_event\": 5,\n          \"judul\": \"Yogyakarta Indie Night\",\n          \"kota\": \"Yogyakarta\",\n          \"tanggal_mulai\": \"2026-12-24 19:00:00\",\n          \"poster_url\": null\n        }\n      }\n    ],\n    \"current_page\": 1,\n    \"last_page\": 1,\n    \"per_page\": 10,\n    \"total\": 1\n  }\n}"
             }
           ]
         },
@@ -5412,7 +5412,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id_review\": 2,\n        \"id_event\": 5,\n        \"rating\": 4,\n        \"komentar\": \"Suasananya asyik dan suaranya jernih.\",\n        \"nama_pengulas\": \"Budi Santoso\",\n        \"tanggal_ulasan\": \"2026-12-31 04:31:13\"\n      },\n      {\n        \"id_review\": 1,\n        \"id_event\": 5,\n        \"rating\": 5,\n        \"komentar\": \"Konsernya seru, sound system mantap!\",\n        \"nama_pengulas\": \"Siti Rahma\",\n        \"tanggal_ulasan\": \"2026-12-25 08:30:00\"\n      }\n    ],\n    \"current_page\": 1,\n    \"last_page\": 1,\n    \"per_page\": 10,\n    \"total\": 2,\n    \"rating_rata_rata\": 4.5,\n    \"jumlah_ulasan\": 2\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id_review\": 2,\n        \"id_event\": 5,\n        \"rating\": 4,\n        \"komentar\": \"Suasananya asyik dan suaranya jernih.\",\n        \"nama_pengulas\": \"Budi Santoso\",\n        \"tanggal_ulasan\": \"2026-12-31 04:38:46\"\n      },\n      {\n        \"id_review\": 1,\n        \"id_event\": 5,\n        \"rating\": 5,\n        \"komentar\": \"Konsernya seru, sound system mantap!\",\n        \"nama_pengulas\": \"Siti Rahma\",\n        \"tanggal_ulasan\": \"2026-12-25 08:30:00\"\n      }\n    ],\n    \"current_page\": 1,\n    \"last_page\": 1,\n    \"per_page\": 10,\n    \"total\": 2,\n    \"rating_rata_rata\": 4.5,\n    \"jumlah_ulasan\": 2\n  }\n}"
             }
           ]
         },
@@ -5531,7 +5531,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Ulasan berhasil diperbarui.\",\n  \"data\": {\n    \"id_review\": 2,\n    \"id_event\": 5,\n    \"rating\": 5,\n    \"komentar\": \"Setelah dipikir lagi, konsernya luar biasa.\",\n    \"nama_pengulas\": \"Budi Santoso\",\n    \"tanggal_ulasan\": \"2026-12-31 04:31:13\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Ulasan berhasil diperbarui.\",\n  \"data\": {\n    \"id_review\": 2,\n    \"id_event\": 5,\n    \"rating\": 5,\n    \"komentar\": \"Setelah dipikir lagi, konsernya luar biasa.\",\n    \"nama_pengulas\": \"Budi Santoso\",\n    \"tanggal_ulasan\": \"2026-12-31 04:38:46\"\n  }\n}"
             }
           ]
         },
@@ -5899,7 +5899,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Event berhasil diperbarui.\",\n  \"data\": {\n    \"id_event\": 6,\n    \"id_organizer\": 1,\n    \"judul\": \"Event Uji Postman Diubah\",\n    \"deskripsi\": \"Event untuk menguji API lewat Postman.\",\n    \"genre\": \"Rock\",\n    \"nama_venue\": \"Gedung Uji\",\n    \"kota\": \"Yogyakarta\",\n    \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n    \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n    \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n    \"poster_url\": null,\n    \"status\": \"DIBATALKAN\",\n    \"harga_mulai\": 100000,\n    \"rating_rata_rata\": null,\n    \"jumlah_ulasan\": 0,\n    \"organizer\": {\n      \"id_user\": 1,\n      \"nama\": \"GigsHub Organizer\"\n    },\n    \"lineups\": [],\n    \"ticket_categories\": [\n      {\n        \"id_kategori_tiket\": 9,\n        \"id_event\": 6,\n        \"nama_kategori\": \"Regular\",\n        \"harga\": 100000,\n        \"kuota\": 75,\n        \"terjual\": 2,\n        \"sisa_kuota\": 73,\n        \"maks_per_pesanan\": 5,\n        \"mulai_jual\": \"2026-12-30 10:00:00\",\n        \"akhir_jual\": \"2027-01-29 23:00:00\",\n        \"deskripsi\": \"Area festival.\",\n        \"is_active\": true,\n        \"status_penjualan\": \"DIJUAL\"\n      }\n    ]\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Event berhasil diperbarui.\",\n  \"data\": {\n    \"id_event\": 6,\n    \"id_organizer\": 1,\n    \"judul\": \"Event Uji Postman Diubah\",\n    \"deskripsi\": \"Event untuk menguji API lewat Postman.\",\n    \"genre\": \"Rock\",\n    \"nama_venue\": \"Gedung Uji\",\n    \"kota\": \"Yogyakarta\",\n    \"alamat_venue\": \"Jl. Contoh No. 1, Yogyakarta\",\n    \"tanggal_mulai\": \"2027-01-30 18:00:00\",\n    \"tanggal_selesai\": \"2027-01-30 23:00:00\",\n    \"poster_url\": null,\n    \"status\": \"DIBATALKAN\",\n    \"harga_mulai\": 100000,\n    \"rating_rata_rata\": null,\n    \"jumlah_ulasan\": 0,\n    \"organizer\": {\n      \"id_user\": 1,\n      \"nama\": \"GigsHub Organizer\"\n    },\n    \"lineups\": [],\n    \"ticket_categories\": [\n      {\n        \"id_kategori_tiket\": 9,\n        \"id_event\": 6,\n        \"nama_kategori\": \"Regular\",\n        \"harga\": 100000,\n        \"kuota\": 75,\n        \"terjual\": 2,\n        \"sisa_kuota\": 73,\n        \"maks_per_pesanan\": 5,\n        \"mulai_jual\": \"2026-12-31 00:00:00\",\n        \"akhir_jual\": \"2027-01-29 23:00:00\",\n        \"deskripsi\": \"Area festival.\",\n        \"is_active\": true,\n        \"status_penjualan\": \"DIJUAL\"\n      }\n    ]\n  }\n}"
             }
           ]
         },

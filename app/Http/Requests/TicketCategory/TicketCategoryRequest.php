@@ -80,6 +80,15 @@ class TicketCategoryRequest extends FormRequest
                 }
 
                 $category = $this->category();
+
+                // Waktu yang tidak diubah tetap diterima agar kategori yang sudah dijual masih bisa diperbarui.
+                if (! $validator->errors()->has('mulai_jual')) {
+                    $mulai = Carbon::parse($this->input('mulai_jual'));
+                    if ($mulai->lt(today()) && ! $category?->mulai_jual->equalTo($mulai)) {
+                        $validator->errors()->add('mulai_jual', 'Mulai penjualan tidak boleh sebelum hari ini.');
+                    }
+                }
+
                 if (! $category) {
                     return;
                 }
