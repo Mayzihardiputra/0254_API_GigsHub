@@ -146,7 +146,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/login \
 | GET    | `/api/events/filters`     | User, Organizer | Pilihan filter katalog: daftar `genres` dan `kota` dari event yang dipublikasikan. |
 | GET    | `/api/events/{id}`        | User, Organizer | Detail event beserta lineup dan kategori tiket. Pemilik event melihat seluruh data, pengguna lain hanya event `PUBLISHED` dan kategori yang aktif. |
 | GET    | `/api/organizer/events`   | Organizer       | Event milik Organizer login. Query: `q`, `status` (`DRAFT`/`PUBLISHED`/`SELESAI`/`DIBATALKAN`), `page`. |
-| POST   | `/api/events`             | Organizer       | Tambah event. `judul`, `deskripsi`, dan `genre` tidak boleh memakai simbol `!@#$%^&*()`. Tanggal mulai setelah waktu sekarang dan maksimal 2 tahun ke depan; tanggal selesai maksimal 14 hari setelah tanggal mulai. |
+| POST   | `/api/events`             | Organizer       | Tambah event. `judul`, `deskripsi`, `genre`, `nama_venue`, `kota`, dan `alamat_venue` tidak boleh memakai simbol `!@#$%^&*()`. Tanggal mulai setelah waktu sekarang dan maksimal 2 tahun ke depan; tanggal selesai maksimal 14 hari setelah tanggal mulai. |
 | PUT    | `/api/events/{id}`        | Organizer       | Ubah event milik sendiri. Aturan jadwal hanya berlaku untuk tanggal yang diubah. |
 | DELETE | `/api/events/{id}`        | Organizer       | Hapus event (soft delete). Ditolak `409` bila event memiliki pesanan aktif; ubah status menjadi `DIBATALKAN`. |
 

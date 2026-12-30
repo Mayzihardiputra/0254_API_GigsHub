@@ -109,7 +109,7 @@ class EventTest extends TestCase
             ->assertJsonPath('errors.tanggal_mulai.0', 'Tanggal mulai harus setelah waktu sekarang.');
     }
 
-    public function test_event_information_rejects_symbols_but_accepts_numbers(): void
+    public function test_event_information_and_location_reject_symbols_but_accept_numbers(): void
     {
         foreach (str_split('!@#$%^&*()') as $symbol) {
             $this->actingAs($this->organizer, 'api')
@@ -117,10 +117,14 @@ class EventTest extends TestCase
                     'judul' => "Rock{$symbol}Night",
                     'deskripsi' => "Konser{$symbol}",
                     'genre' => "{$symbol}Rock",
+                    'nama_venue' => "Istora{$symbol}",
+                    'kota' => "Jakarta{$symbol}",
+                    'alamat_venue' => "Jl. Satu {$symbol}",
                 ]))
                 ->assertStatus(422)
                 ->assertJsonPath('errors.judul.0', 'Judul tidak boleh memakai simbol !@#$%^&*().')
-                ->assertJsonValidationErrors(['deskripsi', 'genre']);
+                ->assertJsonPath('errors.nama_venue.0', 'Nama venue tidak boleh memakai simbol !@#$%^&*().')
+                ->assertJsonValidationErrors(['deskripsi', 'genre', 'kota', 'alamat_venue']);
         }
 
         $this->actingAs($this->organizer, 'api')
@@ -128,6 +132,8 @@ class EventTest extends TestCase
                 'judul' => 'Rock Night 2027: Hari ke-2',
                 'deskripsi' => "Mulai pukul 18.00, gate 3.\nBawa e-ticket, ya?",
                 'genre' => 'Pop 90-an',
+                'nama_venue' => 'Hall 3',
+                'alamat_venue' => 'Jl. Tamansari No. 73, RT 01/RW 02',
             ]))
             ->assertCreated();
     }
