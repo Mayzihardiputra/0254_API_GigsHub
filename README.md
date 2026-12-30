@@ -155,7 +155,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/login \
 | Method | Endpoint                   | Akses           | Keterangan |
 |--------|----------------------------|-----------------|------------|
 | GET    | `/api/events/{id}/lineups` | User, Organizer | Rundown event, urut waktu tampil. Query: `q` (nama artis atau genre), `panggung`. |
-| POST   | `/api/events/{id}/lineups` | Organizer       | Tambah lineup. `nama_artis` tidak boleh memakai simbol `!@#$%^&*()`. Jadwal harus berada dalam waktu event dan tidak bentrok dengan lineup lain pada panggung yang sama. |
+| POST   | `/api/events/{id}/lineups` | Organizer       | Tambah lineup. `nama_artis`, `panggung`, dan `deskripsi` tidak boleh memakai simbol `!@#$%^&*()`. Jadwal harus berada dalam waktu event dan tidak bentrok dengan lineup lain pada panggung yang sama. |
 | PUT    | `/api/lineups/{id}`        | Organizer       | Ubah lineup. |
 | DELETE | `/api/lineups/{id}`        | Organizer       | Hapus lineup. Ditolak `409` bila event sudah `SELESAI`. |
 
