@@ -32,8 +32,7 @@ class EventController extends Controller
         ]);
 
         $query = $this->withAggregates(Event::query())
-            ->where('is_active', true)
-            ->where('status', Event::PUBLISHED)
+            ->inCatalog()
             ->when($filters['genre'] ?? null, fn (Builder $q, string $genre) => $q->where('genre', $genre))
             ->when($filters['kota'] ?? null, fn (Builder $q, string $kota) => $q->where('kota', $kota))
             ->orderBy('tanggal_mulai');
@@ -47,7 +46,7 @@ class EventController extends Controller
      */
     public function filters(): JsonResponse
     {
-        $published = Event::query()->where('is_active', true)->where('status', Event::PUBLISHED);
+        $published = Event::query()->inCatalog();
 
         return ApiResponse::success([
             'genres' => (clone $published)->distinct()->orderBy('genre')->pluck('genre')->values(),

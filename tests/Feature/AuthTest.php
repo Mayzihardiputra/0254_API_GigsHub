@@ -164,7 +164,7 @@ class AuthTest extends TestCase
     {
         $this->seed();
 
-        $this->assertDatabaseCount('users', 2);
+        $this->assertDatabaseCount('users', 3);
         $this->assertDatabaseHas('ticket_categories', ['nama_kategori' => 'VIP', 'terjual' => 2]);
         $this->login('organizer@gigshub.test')->assertOk()->assertJsonPath('data.user.role', 'ORGANIZER');
     }

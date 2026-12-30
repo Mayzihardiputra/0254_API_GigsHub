@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Event;
 use App\Models\Lineup;
 use App\Models\Order;
-use App\Models\Review;
 use App\Models\TicketCategory;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -106,27 +105,21 @@ class DatabaseSeeder extends Seeder
         }
 
         $vip = $kategori['VIP'];
-        $tanggalBayar = now()->subDays(2)->setTime(13, 12, 45);
+        $tanggalPesan = now()->subDays(2)->setTime(13, 5);
         Order::create([
-            'kode_order' => 'GH-'.$tanggalBayar->format('Ymd').'-0001',
+            'kode_order' => 'GH-'.$tanggalPesan->format('Ymd').'-0001',
             'id_user' => $budi->id_user,
             'id_kategori_tiket' => $vip->id_kategori_tiket,
             'jumlah_tiket' => 2,
             'harga_satuan' => $vip->harga,
             'total_harga' => 2 * $vip->harga,
             'status_order' => Order::LUNAS,
-            'batas_pembayaran' => $tanggalBayar->copy()->setTime(13, 30),
-            'tanggal_bayar' => $tanggalBayar,
+            'batas_pembayaran' => $tanggalPesan->copy()->addMinutes(30),
+            'tanggal_bayar' => $tanggalPesan->copy()->addMinutes(7),
             'kode_eticket' => 'ETK-7F3A9C21',
+            'created_at' => $tanggalPesan,
         ]);
         $vip->increment('terjual', 2);
-
-        Review::create([
-            'id_user' => $budi->id_user,
-            'id_event' => $event->id_event,
-            'rating' => 5,
-            'komentar' => 'Konsernya seru, sound system mantap!',
-        ]);
 
         $this->call(DemoEventSeeder::class);
     }

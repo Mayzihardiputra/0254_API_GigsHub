@@ -76,13 +76,14 @@ DB_PASSWORD=
 |-----------|--------------------------|---------------|
 | Organizer | `organizer@gigshub.test` | `password123` |
 | User      | `budi@gmail.com`         | `password123` |
+| User      | `siti@gigshub.test`      | `password123` |
 
 Akun ini hanya untuk pengujian lokal.
 
 Data demo untuk mencoba fitur:
 
 - **Check-in**: E-Ticket `ETK-7F3A9C21` milik Budi pada event Jakarta Rock Night 2026.
-- **Ulasan**: Budi memiliki tiket event Yogyakarta Indie Night yang sudah selesai dan belum diulas.
+- **Ulasan**: Budi memiliki tiket event Yogyakarta Indie Night yang sudah selesai dan belum diulas; Siti sudah mengulasnya.
 
 ---
 
@@ -141,7 +142,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/login \
 
 | Method | Endpoint                  | Akses           | Keterangan |
 |--------|---------------------------|-----------------|------------|
-| GET    | `/api/events`             | User, Organizer | Katalog event `PUBLISHED`. Query: `q` (judul, venue, kota, nama artis), `genre`, `kota`, `page` (10 per halaman). |
+| GET    | `/api/events`             | User, Organizer | Katalog event `PUBLISHED` yang belum berakhir. Query: `q` (judul, venue, kota, nama artis), `genre`, `kota`, `page` (10 per halaman). |
 | GET    | `/api/events/filters`     | User, Organizer | Pilihan filter katalog: daftar `genres` dan `kota` dari event yang dipublikasikan. |
 | GET    | `/api/events/{id}`        | User, Organizer | Detail event beserta lineup dan kategori tiket. Pemilik event melihat seluruh data, pengguna lain hanya event `PUBLISHED` dan kategori yang aktif. |
 | GET    | `/api/organizer/events`   | Organizer       | Event milik Organizer login. Query: `q`, `status` (`DRAFT`/`PUBLISHED`/`SELESAI`/`DIBATALKAN`), `page`. |

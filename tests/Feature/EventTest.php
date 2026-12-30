@@ -174,6 +174,24 @@ class EventTest extends TestCase
             ->assertJsonPath('data.kota', ['Bandung', 'Jakarta']);
     }
 
+    public function test_ended_event_leaves_catalog_but_ongoing_event_stays(): void
+    {
+        $this->makeEvent($this->organizer, [
+            'judul' => 'Sudah Berakhir', 'genre' => 'Jazz',
+            'tanggal_mulai' => now()->subDay(), 'tanggal_selesai' => now()->subHour(),
+        ]);
+        $this->makeEvent($this->organizer, [
+            'judul' => 'Sedang Berlangsung', 'genre' => 'Pop',
+            'tanggal_mulai' => now()->subHour(), 'tanggal_selesai' => now()->addHours(3),
+        ]);
+
+        $catalog = $this->actingAs($this->penonton, 'api')->getJson('/api/events')->assertOk();
+        $this->assertStringContainsString('Sedang Berlangsung', $catalog->getContent());
+        $this->assertStringNotContainsString('Sudah Berakhir', $catalog->getContent());
+
+        $this->getJson('/api/events/filters')->assertOk()->assertJsonPath('data.genres', ['Pop']);
+    }
+
     public function test_organizer_list_shows_own_events_in_all_statuses(): void
     {
         $this->makeEvent($this->organizer);

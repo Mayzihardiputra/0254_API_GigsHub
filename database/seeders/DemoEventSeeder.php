@@ -4,9 +4,11 @@ namespace Database\Seeders;
 
 use App\Models\Event;
 use App\Models\Order;
+use App\Models\Review;
 use App\Models\TicketCategory;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 
 /**
  * Event PUBLISHED tambahan agar katalog, pencarian, dan filter genre/kota punya variasi data saat demo,
@@ -58,7 +60,10 @@ class DemoEventSeeder extends Seeder
         $this->createFinishedEvent($organizer);
     }
 
-    /** Event minggu lalu yang sudah dihadiri Budi (tiket LUNAS dan sudah check-in), tetapi belum diulas. */
+    /**
+     * Event minggu lalu yang sudah dihadiri Siti dan Budi (tiket LUNAS dan sudah check-in). Siti sudah menulis
+     * ulasan, sedangkan Budi belum sehingga bisa mencobanya saat demo.
+     */
     private function createFinishedEvent(User $organizer): void
     {
         $budi = User::where('email', 'budi@gmail.com')->first();
@@ -85,29 +90,53 @@ class DemoEventSeeder extends Seeder
             'nama_kategori' => 'Regular',
             'harga' => 150000,
             'kuota' => 500,
-            'terjual' => 1,
+            'terjual' => 3,
             'maks_per_pesanan' => 5,
             'mulai_jual' => $mulai->copy()->subWeeks(4)->setTime(10, 0),
             'akhir_jual' => $mulai->copy()->subDay()->setTime(23, 59),
             'deskripsi' => 'Area festival.',
         ]);
 
-        $tanggalBayar = $mulai->copy()->subWeeks(2)->setTime(20, 10);
-        $order = Order::create([
-            'kode_order' => 'GH-DEMO-INDIE',
-            'id_user' => $budi->id_user,
-            'id_kategori_tiket' => $regular->id_kategori_tiket,
-            'jumlah_tiket' => 1,
-            'harga_satuan' => $regular->harga,
-            'total_harga' => $regular->harga,
-            'status_order' => Order::LUNAS,
-            'batas_pembayaran' => $tanggalBayar->copy()->addMinutes(20),
-            'tanggal_bayar' => $tanggalBayar,
-            'kode_eticket' => 'ETK-1D1E0A7B',
-            'status_checkin' => Order::CHECKIN_SUDAH,
-            'waktu_checkin' => $mulai->copy()->subMinutes(25),
+        $siti = User::firstOrCreate(['email' => 'siti@gigshub.test'], [
+            'nama' => 'Siti Rahma',
+            'password_hash' => 'password123',
+            'role' => User::ROLE_USER,
         ]);
-        $order->update(['kode_order' => sprintf('GH-%s-%04d', $tanggalBayar->format('Ymd'), $order->id_order)]);
+        $this->createAttendedOrder($siti, $regular, 2, 'ETK-5B8C2E94', $mulai->copy()->subWeeks(3)->setTime(9, 15));
+        $this->createAttendedOrder($budi, $regular, 1, 'ETK-1D1E0A7B', $mulai->copy()->subWeeks(2)->setTime(20, 0));
+
+        Review::create([
+            'id_user' => $siti->id_user,
+            'id_event' => $event->id_event,
+            'rating' => 5,
+            'komentar' => 'Konsernya seru, sound system mantap!',
+            'created_at' => $mulai->copy()->addDay()->setTime(8, 30),
+        ]);
+    }
+
+    private function createAttendedOrder(
+        User $user,
+        TicketCategory $kategori,
+        int $jumlah,
+        string $kodeETicket,
+        Carbon $tanggalPesan
+    ): void {
+        $order = Order::create([
+            'kode_order' => $kodeETicket, // sementara; kode final memakai id_order
+            'id_user' => $user->id_user,
+            'id_kategori_tiket' => $kategori->id_kategori_tiket,
+            'jumlah_tiket' => $jumlah,
+            'harga_satuan' => $kategori->harga,
+            'total_harga' => $jumlah * $kategori->harga,
+            'status_order' => Order::LUNAS,
+            'batas_pembayaran' => $tanggalPesan->copy()->addMinutes(30),
+            'tanggal_bayar' => $tanggalPesan->copy()->addMinutes(10),
+            'kode_eticket' => $kodeETicket,
+            'status_checkin' => Order::CHECKIN_SUDAH,
+            'waktu_checkin' => $kategori->event->tanggal_mulai->copy()->subMinutes(25),
+            'created_at' => $tanggalPesan,
+        ]);
+        $order->update(['kode_order' => sprintf('GH-%s-%04d', $tanggalPesan->format('Ymd'), $order->id_order)]);
     }
 
     /** @param array<int, array{0: string, 1: int, 2: int, 3: int, 4: string}> $kategori */

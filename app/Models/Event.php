@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -72,6 +73,14 @@ class Event extends Model
     public function isOwnedBy(?User $user): bool
     {
         return $user !== null && $user->id_user === $this->id_organizer;
+    }
+
+    /** Event yang tampil di katalog: dipublikasikan dan belum berakhir, meskipun Organizer belum menandainya SELESAI. */
+    public function scopeInCatalog(Builder $query): void
+    {
+        $query->where('is_active', true)
+            ->where('status', self::PUBLISHED)
+            ->where('tanggal_selesai', '>=', now());
     }
 
     /** Event DRAFT hanya terlihat oleh pemiliknya; status lain terlihat oleh semua pengguna login. */

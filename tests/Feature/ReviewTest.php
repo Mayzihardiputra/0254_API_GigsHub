@@ -288,5 +288,13 @@ class ReviewTest extends TestCase
         $budi = User::where('email', 'budi@gmail.com')->sole();
 
         $this->send(as: $budi, event: $event)->assertCreated();
+
+        // Data demo harus mengikuti aturan aplikasi: tidak ada ulasan untuk event yang belum dimulai.
+        $this->assertSame(0, Review::whereHas('event', fn ($q) => $q->where('tanggal_mulai', '>', now()))->count());
+        $this->assertSame(2, $event->reviews()->count());
+        $this->assertSame(
+            (int) $event->ticketCategories()->sum('terjual'),
+            (int) $event->orders()->sum('jumlah_tiket')
+        );
     }
 }
