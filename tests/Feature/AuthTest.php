@@ -72,6 +72,26 @@ class AuthTest extends TestCase
             ->assertJsonValidationErrors(['nama', 'email', 'no_telepon']);
     }
 
+    public function test_register_accepts_only_alphanumeric_password_of_8_to_20_characters(): void
+    {
+        $ditolak = [
+            'password!' => 'Kata sandi hanya boleh berisi huruf dan angka (tanpa simbol atau spasi).',
+            'pass word1' => 'Kata sandi hanya boleh berisi huruf dan angka (tanpa simbol atau spasi).',
+            'abc1234' => 'Kata sandi minimal 8 karakter.',
+            str_repeat('a', 21) => 'Kata sandi maksimal 20 karakter.',
+        ];
+        foreach ($ditolak as $password => $pesan) {
+            $this->postJson('/api/auth/register', $this->registerPayload([
+                'password' => $password, 'password_confirmation' => $password,
+            ]))->assertStatus(422)->assertJsonPath('errors.password.0', $pesan);
+        }
+
+        $password = str_repeat('a1', 10);
+        $this->postJson('/api/auth/register', $this->registerPayload([
+            'password' => $password, 'password_confirmation' => $password,
+        ]))->assertCreated();
+    }
+
     public function test_register_accepts_common_name_and_email_formats(): void
     {
         $this->postJson('/api/auth/register', $this->registerPayload([

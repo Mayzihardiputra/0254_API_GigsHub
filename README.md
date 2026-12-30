@@ -124,7 +124,7 @@ Accept: application/json
 
 | Method | Endpoint             | Akses           | Keterangan |
 |--------|----------------------|-----------------|------------|
-| POST   | `/api/auth/register` | Publik          | Registrasi akun dengan `nama`, `email`, `no_telepon`, `password`, `password_confirmation`, dan `role` (`USER`/`ORGANIZER`). |
+| POST   | `/api/auth/register` | Publik          | Registrasi akun dengan `nama`, `email`, `no_telepon`, `password` (8-20 huruf atau angka, tanpa simbol), `password_confirmation`, dan `role` (`USER`/`ORGANIZER`). |
 | POST   | `/api/auth/login`    | Publik          | Login dengan `email` dan `password`, maksimal 5 percobaan per menit per alamat IP (lebih dari itu `429`). Mengembalikan `access_token` (60 menit), `refresh_token` (7 hari), dan data user. |
 | POST   | `/api/auth/refresh`  | Publik          | Kirim `refresh_token` untuk mendapat pasangan token baru. Refresh token lama langsung tidak berlaku (rotasi). |
 | POST   | `/api/auth/logout`   | User, Organizer | Mencabut refresh token dan menonaktifkan access token. |
