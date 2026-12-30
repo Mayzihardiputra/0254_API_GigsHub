@@ -123,22 +123,23 @@ class LineupTest extends TestCase
         $post('2027-03-10 18:00:00', '2027-03-10 23:00:00')->assertCreated();
     }
 
-    public function test_artist_stage_and_description_reject_symbols_but_accept_numbers(): void
+    public function test_text_fields_reject_symbols_but_accept_numbers(): void
     {
-        $post = fn (string $nama, string $panggung, string $deskripsi) => $this->actingAs($this->organizer, 'api')
+        $post = fn (string $nama, string $genre, string $panggung, string $deskripsi) => $this->actingAs($this->organizer, 'api')
             ->postJson("/api/events/{$this->event->id_event}/lineups", $this->payload([
-                'nama_artis' => $nama, 'panggung' => $panggung, 'deskripsi' => $deskripsi,
+                'nama_artis' => $nama, 'genre' => $genre, 'panggung' => $panggung, 'deskripsi' => $deskripsi,
             ]));
 
         foreach (str_split('!@#$%^&*()') as $symbol) {
-            $post("Band{$symbol}", "Stage{$symbol}", "Seru{$symbol}")
+            $post("Band{$symbol}", "Rock{$symbol}", "Stage{$symbol}", "Seru{$symbol}")
                 ->assertStatus(422)
                 ->assertJsonPath('errors.nama_artis.0', 'Nama artis tidak boleh memakai simbol !@#$%^&*().')
+                ->assertJsonPath('errors.genre.0', 'Genre tidak boleh memakai simbol !@#$%^&*().')
                 ->assertJsonPath('errors.panggung.0', 'Panggung tidak boleh memakai simbol !@#$%^&*().')
                 ->assertJsonPath('errors.deskripsi.0', 'Deskripsi tidak boleh memakai simbol !@#$%^&*().');
         }
 
-        $post("Maliq n D'Essentials 21", 'Stage 2', 'Tampil ke-2, 60 menit.')->assertCreated();
+        $post("Maliq n D'Essentials 21", 'Pop 90-an', 'Stage 2', 'Tampil ke-2, 60 menit.')->assertCreated();
     }
 
     public function test_lineup_cannot_overlap_on_same_stage(): void

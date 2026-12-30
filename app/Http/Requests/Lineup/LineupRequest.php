@@ -45,7 +45,7 @@ class LineupRequest extends FormRequest
     {
         return [
             'nama_artis' => ['required', 'string', 'max:100', new WithoutSymbols],
-            'genre' => ['required', 'string', 'max:50'],
+            'genre' => ['required', 'string', 'max:50', new WithoutSymbols],
             'panggung' => ['required', 'string', 'max:50', new WithoutSymbols],
             'waktu_mulai' => ['required', 'date'],
             'waktu_selesai' => ['required', 'date', 'after:waktu_mulai'],
