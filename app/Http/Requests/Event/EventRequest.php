@@ -3,7 +3,9 @@
 namespace App\Http\Requests\Event;
 
 use App\Models\Event;
+use App\Rules\WithoutSymbols;
 use App\Support\ApiResponse;
+use Carbon\Carbon;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -14,6 +16,10 @@ use Illuminate\Validation\Rule;
  */
 class EventRequest extends FormRequest
 {
+    /** Batas jadwal: event paling jauh 2 tahun dari hari ini dan berlangsung paling lama 14 hari. */
+    private const MAX_YEARS_AHEAD = 2;
+    private const MAX_DURATION_DAYS = 14;
+
     private function event(): ?Event
     {
         $event = $this->route('event');
@@ -39,20 +45,14 @@ class EventRequest extends FormRequest
 
     public function rules(): array
     {
-        $tanggalMulai = ['required', 'date'];
-        if (! $this->isUpdate()) {
-            // Event baru harus dijadwalkan di masa depan; saat update tanggal lama tetap boleh dipertahankan.
-            $tanggalMulai[] = 'after:now';
-        }
-
         return [
-            'judul' => ['required', 'string', 'max:150'],
-            'deskripsi' => ['required', 'string', 'max:5000'],
-            'genre' => ['required', 'string', 'max:50'],
+            'judul' => ['required', 'string', 'max:150', new WithoutSymbols],
+            'deskripsi' => ['required', 'string', 'max:5000', new WithoutSymbols],
+            'genre' => ['required', 'string', 'max:50', new WithoutSymbols],
             'nama_venue' => ['required', 'string', 'max:150'],
             'kota' => ['required', 'string', 'max:100'],
             'alamat_venue' => ['required', 'string', 'max:255'],
-            'tanggal_mulai' => $tanggalMulai,
+            'tanggal_mulai' => ['required', 'date'],
             'tanggal_selesai' => ['required', 'date', 'after_or_equal:tanggal_mulai'],
             'poster_url' => ['nullable', 'url:http,https', 'max:255'],
             'status' => $this->isUpdate()
@@ -61,10 +61,11 @@ class EventRequest extends FormRequest
         ];
     }
 
-    /** Validasi transisi status pada Update (FR-15). */
+    /** Validasi jadwal (FR-12) dan transisi status pada Update (FR-15). */
     public function after(): array
     {
         return [
+            fn (Validator $validator) => $this->validateSchedule($validator),
             function (Validator $validator) {
                 $event = $this->event();
                 $status = $this->input('status');
@@ -78,6 +79,41 @@ class EventRequest extends FormRequest
                 }
             },
         ];
+    }
+
+    /** Saat Update, tanggal yang tidak diubah tetap diterima agar event lama masih bisa diperbarui. */
+    private function validateSchedule(Validator $validator): void
+    {
+        if ($validator->errors()->has('tanggal_mulai')) {
+            return;
+        }
+
+        $event = $this->event();
+        $mulai = Carbon::parse($this->input('tanggal_mulai'));
+        $startChanged = ! $event?->tanggal_mulai->equalTo($mulai);
+
+        if ($startChanged && $mulai->lte(now())) {
+            $validator->errors()->add('tanggal_mulai', 'Tanggal mulai harus setelah waktu sekarang.');
+        } elseif ($startChanged && $mulai->gt(now()->addYearsNoOverflow(self::MAX_YEARS_AHEAD)->endOfDay())) {
+            $validator->errors()->add(
+                'tanggal_mulai',
+                sprintf('Tanggal mulai maksimal %d tahun dari hari ini.', self::MAX_YEARS_AHEAD)
+            );
+        }
+
+        if ($validator->errors()->has('tanggal_selesai')) {
+            return;
+        }
+
+        $selesai = Carbon::parse($this->input('tanggal_selesai'));
+        $endChanged = ! $event?->tanggal_selesai->equalTo($selesai);
+
+        if (($startChanged || $endChanged) && $selesai->gt($mulai->copy()->addDays(self::MAX_DURATION_DAYS)->endOfDay())) {
+            $validator->errors()->add(
+                'tanggal_selesai',
+                sprintf('Tanggal selesai maksimal %d hari setelah tanggal mulai.', self::MAX_DURATION_DAYS)
+            );
+        }
     }
 
     public function attributes(): array
@@ -104,7 +140,6 @@ class EventRequest extends FormRequest
             'max' => ':attribute maksimal :max karakter.',
             'date' => ':attribute bukan tanggal yang valid.',
             'url' => ':attribute harus berupa URL yang diawali http:// atau https://.',
-            'tanggal_mulai.after' => 'Tanggal mulai harus setelah waktu sekarang.',
             'tanggal_selesai.after_or_equal' => 'Tanggal selesai tidak boleh lebih awal dari tanggal mulai.',
             'status.in' => $this->isUpdate()
                 ? 'Status harus DRAFT, PUBLISHED, SELESAI, atau DIBATALKAN.'

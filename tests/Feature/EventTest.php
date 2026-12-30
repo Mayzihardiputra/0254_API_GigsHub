@@ -109,6 +109,73 @@ class EventTest extends TestCase
             ->assertJsonPath('errors.tanggal_mulai.0', 'Tanggal mulai harus setelah waktu sekarang.');
     }
 
+    public function test_event_information_rejects_symbols_but_accepts_numbers(): void
+    {
+        foreach (str_split('!@#$%^&*()') as $symbol) {
+            $this->actingAs($this->organizer, 'api')
+                ->postJson('/api/events', $this->payload([
+                    'judul' => "Rock{$symbol}Night",
+                    'deskripsi' => "Konser{$symbol}",
+                    'genre' => "{$symbol}Rock",
+                ]))
+                ->assertStatus(422)
+                ->assertJsonPath('errors.judul.0', 'Judul tidak boleh memakai simbol !@#$%^&*().')
+                ->assertJsonValidationErrors(['deskripsi', 'genre']);
+        }
+
+        $this->actingAs($this->organizer, 'api')
+            ->postJson('/api/events', $this->payload([
+                'judul' => 'Rock Night 2027: Hari ke-2',
+                'deskripsi' => "Mulai pukul 18.00, gate 3.\nBawa e-ticket, ya?",
+                'genre' => 'Pop 90-an',
+            ]))
+            ->assertCreated();
+    }
+
+    public function test_event_schedule_cannot_be_too_far_or_too_long(): void
+    {
+        $post = fn ($mulai, $selesai) => $this->actingAs($this->organizer, 'api')->postJson('/api/events', $this->payload([
+            'tanggal_mulai' => $mulai->format('Y-m-d H:i:s'),
+            'tanggal_selesai' => $selesai->format('Y-m-d H:i:s'),
+        ]));
+        $limit = now()->addYearsNoOverflow(2)->setTime(18, 0);
+
+        $post($limit, $limit->copy()->addDays(14)->setTime(23, 59))->assertCreated();
+
+        $post($limit->copy()->addDay(), $limit->copy()->addDay()->addHours(3))
+            ->assertStatus(422)
+            ->assertJsonPath('errors.tanggal_mulai.0', 'Tanggal mulai maksimal 2 tahun dari hari ini.');
+        $post(now()->setYear(2599), now()->setYear(2599))->assertStatus(422)->assertJsonValidationErrors('tanggal_mulai');
+        $post(now()->setYear(1990), now()->addDay())
+            ->assertStatus(422)
+            ->assertJsonPath('errors.tanggal_mulai.0', 'Tanggal mulai harus setelah waktu sekarang.');
+
+        $mulai = now()->addDays(10);
+        $post($mulai, $mulai->copy()->addDays(15)->startOfDay())
+            ->assertStatus(422)
+            ->assertJsonPath('errors.tanggal_selesai.0', 'Tanggal selesai maksimal 14 hari setelah tanggal mulai.');
+    }
+
+    public function test_update_keeps_old_schedule_but_rejects_new_invalid_dates(): void
+    {
+        $old = [
+            'tanggal_mulai' => now()->subDays(40)->format('Y-m-d 18:00:00'),
+            'tanggal_selesai' => now()->subDays(10)->format('Y-m-d 23:00:00'),
+        ];
+        $event = $this->makeEvent($this->organizer, $old);
+        $put = fn (array $override) => $this->actingAs($this->organizer, 'api')
+            ->putJson("/api/events/{$event->id_event}", $this->payload(array_merge($old, $override)));
+
+        $put(['judul' => 'Judul Baru'])->assertOk()->assertJsonPath('data.judul', 'Judul Baru');
+
+        $put(['tanggal_mulai' => now()->subDays(41)->format('Y-m-d 18:00:00')])
+            ->assertStatus(422)
+            ->assertJsonPath('errors.tanggal_mulai.0', 'Tanggal mulai harus setelah waktu sekarang.');
+        $put(['tanggal_selesai' => '2599-01-01 23:00:00'])
+            ->assertStatus(422)
+            ->assertJsonPath('errors.tanggal_selesai.0', 'Tanggal selesai maksimal 14 hari setelah tanggal mulai.');
+    }
+
     public function test_only_organizer_can_create_event(): void
     {
         $this->postJson('/api/events', $this->payload())->assertUnauthorized();

@@ -108,6 +108,18 @@ class TicketCategoryTest extends TestCase
             ->assertJsonPath('data.status_penjualan', TicketCategory::DIJUAL);
     }
 
+    public function test_category_name_and_description_reject_symbols(): void
+    {
+        $this->actingAs($this->organizer, 'api')
+            ->postJson("/api/events/{$this->event->id_event}/ticket-categories", $this->payload([
+                'nama_kategori' => 'VIP #1',
+                'deskripsi' => 'Diskon 50%',
+            ]))
+            ->assertStatus(422)
+            ->assertJsonPath('errors.nama_kategori.0', 'Nama kategori tidak boleh memakai simbol !@#$%^&*().')
+            ->assertJsonValidationErrors('deskripsi');
+    }
+
     public function test_create_validates_price_quota_limit_and_sale_period(): void
     {
         $this->actingAs($this->organizer, 'api')

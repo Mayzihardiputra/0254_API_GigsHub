@@ -4,6 +4,7 @@ namespace App\Http\Requests\TicketCategory;
 
 use App\Models\Event;
 use App\Models\TicketCategory;
+use App\Rules\WithoutSymbols;
 use App\Support\ApiResponse;
 use Carbon\Carbon;
 use Illuminate\Contracts\Validation\Validator;
@@ -47,7 +48,7 @@ class TicketCategoryRequest extends FormRequest
 
         return [
             'nama_kategori' => [
-                'required', 'string', 'max:50',
+                'required', 'string', 'max:50', new WithoutSymbols,
                 // Nama kategori unik dalam satu event (FR-26).
                 Rule::unique('ticket_categories', 'nama_kategori')
                     ->where('id_event', $event->id_event)
@@ -58,7 +59,7 @@ class TicketCategoryRequest extends FormRequest
             'maks_per_pesanan' => ['required', 'integer', 'between:1,10'],
             'mulai_jual' => ['required', 'date'],
             'akhir_jual' => ['required', 'date', 'after:mulai_jual'],
-            'deskripsi' => ['nullable', 'string', 'max:1000'],
+            'deskripsi' => ['nullable', 'string', 'max:1000', new WithoutSymbols],
             'is_active' => ['sometimes', 'boolean'],
         ];
     }

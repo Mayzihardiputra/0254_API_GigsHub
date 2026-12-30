@@ -146,8 +146,8 @@ curl -X POST http://127.0.0.1:8000/api/auth/login \
 | GET    | `/api/events/filters`     | User, Organizer | Pilihan filter katalog: daftar `genres` dan `kota` dari event yang dipublikasikan. |
 | GET    | `/api/events/{id}`        | User, Organizer | Detail event beserta lineup dan kategori tiket. Pemilik event melihat seluruh data, pengguna lain hanya event `PUBLISHED` dan kategori yang aktif. |
 | GET    | `/api/organizer/events`   | Organizer       | Event milik Organizer login. Query: `q`, `status` (`DRAFT`/`PUBLISHED`/`SELESAI`/`DIBATALKAN`), `page`. |
-| POST   | `/api/events`             | Organizer       | Tambah event. |
-| PUT    | `/api/events/{id}`        | Organizer       | Ubah event milik sendiri. |
+| POST   | `/api/events`             | Organizer       | Tambah event. `judul`, `deskripsi`, dan `genre` tidak boleh memakai simbol `!@#$%^&*()`. Tanggal mulai setelah waktu sekarang dan maksimal 2 tahun ke depan; tanggal selesai maksimal 14 hari setelah tanggal mulai. |
+| PUT    | `/api/events/{id}`        | Organizer       | Ubah event milik sendiri. Aturan jadwal hanya berlaku untuk tanggal yang diubah. |
 | DELETE | `/api/events/{id}`        | Organizer       | Hapus event (soft delete). Ditolak `409` bila event memiliki pesanan aktif; ubah status menjadi `DIBATALKAN`. |
 
 ### Lineup (tersedia)
@@ -164,7 +164,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/login \
 | Method | Endpoint                             | Akses           | Keterangan |
 |--------|--------------------------------------|-----------------|------------|
 | GET    | `/api/events/{id}/ticket-categories` | User, Organizer | Kategori tiket urut harga termurah, lengkap dengan `sisa_kuota` dan `status_penjualan` (`BELUM_DIJUAL`/`DIJUAL`/`HABIS`/`DITUTUP`). Query: `q`, `status`. Pengguna selain pemilik event hanya melihat kategori aktif. |
-| POST   | `/api/events/{id}/ticket-categories` | Organizer       | Tambah kategori. Nama unik per event, `maks_per_pesanan` 1-10, dan akhir penjualan tidak boleh melewati waktu mulai event. |
+| POST   | `/api/events/{id}/ticket-categories` | Organizer       | Tambah kategori. Nama unik per event tanpa simbol `!@#$%^&*()`, `maks_per_pesanan` 1-10, dan akhir penjualan tidak boleh melewati waktu mulai event. |
 | PUT    | `/api/ticket-categories/{id}`        | Organizer       | Ubah kategori. Kuota tidak boleh lebih kecil dari tiket terjual, dan harga tidak dapat diubah bila sudah ada pesanan. `is_active = false` menyembunyikan kategori dari penonton. |
 | DELETE | `/api/ticket-categories/{id}`        | Organizer       | Hapus kategori. Ditolak `409` bila sudah memiliki pesanan; nonaktifkan penjualannya saja. |
 
