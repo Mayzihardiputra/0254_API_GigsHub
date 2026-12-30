@@ -105,6 +105,26 @@ class AuthTest extends TestCase
             ->assertJsonPath('message', 'Email atau kata sandi salah.');
     }
 
+    public function test_login_is_limited_to_five_attempts_per_minute(): void
+    {
+        $this->postJson('/api/auth/register', $this->registerPayload());
+        $this->freezeTime();
+
+        foreach (range(1, 5) as $percobaan) {
+            $this->login('budi@gmail.com', 'salah12345')->assertUnauthorized();
+        }
+
+        // Percobaan ke-6 ditolak walaupun kata sandinya benar.
+        $this->login()
+            ->assertStatus(429)
+            ->assertHeader('Retry-After', 60)
+            ->assertJsonPath('success', false)
+            ->assertJsonPath('message', 'Terlalu banyak percobaan. Coba lagi dalam 60 detik.');
+
+        $this->travel(61)->seconds();
+        $this->login()->assertOk();
+    }
+
     public function test_me_requires_valid_access_token(): void
     {
         $this->getJson('/api/auth/me')->assertUnauthorized();

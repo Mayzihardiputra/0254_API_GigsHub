@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Validation\ValidationException;
@@ -43,6 +44,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (AuthenticationException $e, Request $request) use ($isApi) {
             if ($isApi($request)) {
                 return ApiResponse::error('Token tidak valid atau sudah kedaluwarsa.', 401);
+            }
+        });
+
+        $exceptions->render(function (ThrottleRequestsException $e, Request $request) use ($isApi) {
+            if ($isApi($request)) {
+                $detik = $e->getHeaders()['Retry-After'] ?? 60;
+
+                return ApiResponse::error("Terlalu banyak percobaan. Coba lagi dalam {$detik} detik.", 429)
+                    ->withHeaders($e->getHeaders());
             }
         });
 
