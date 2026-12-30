@@ -202,6 +202,21 @@ kuota memakai transaksi dengan penguncian baris agar tiket terjual tidak melebih
 
 ---
 
+## Koleksi Postman
+
+Seluruh endpoint tersedia di [`postman/GigsHub.postman_collection.json`](postman/GigsHub.postman_collection.json): 62 request
+dengan contoh respons dan pengujian otomatis, termasuk skenario gagal (`401`, `403`, `404`, `409`, dan `422`).
+
+1. Buka Postman, pilih **Import**, lalu pilih berkas koleksi di atas.
+2. Pastikan data demo sudah ada (`php artisan migrate --seed`) dan server berjalan (`php artisan serve`).
+3. Klik kanan koleksi **GigsHub API**, pilih **Run collection**, lalu tekan **Run** tanpa mengubah urutan.
+
+Untuk mencoba satu per satu, jalankan **Login Organizer** dan **Login User** lebih dulu; token dan id disimpan otomatis.
+Beri jeda 1 menit sebelum menjalankan ulang karena login dibatasi 5 kali per menit. Setiap kali dijalankan penuh, tersisa
+1 akun uji, 1 event uji berstatus `DIBATALKAN`, dan 1 pesanan lunas di database.
+
+---
+
 ## Struktur Database
 
 Enam tabel utama (detail kolom tersedia pada dokumen SRS, Kamus Data):
@@ -237,6 +252,7 @@ database/
 ├── migrations/             # Skema 6 tabel sesuai SRS
 └── seeders/                # Data demo
 routes/api.php              # Daftar endpoint
+postman/                    # Koleksi Postman
 tests/Feature/              # Feature test API
 ```
 
