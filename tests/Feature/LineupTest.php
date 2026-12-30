@@ -102,14 +102,39 @@ class LineupTest extends TestCase
 
     public function test_lineup_must_be_within_event_schedule(): void
     {
-        $this->actingAs($this->organizer, 'api')
+        $post = fn (string $mulai, string $selesai) => $this->actingAs($this->organizer, 'api')
             ->postJson("/api/events/{$this->event->id_event}/lineups", $this->payload([
-                'waktu_mulai' => '2027-03-10 22:30:00',
-                'waktu_selesai' => '2027-03-10 23:30:00',
-            ]))
+                'waktu_mulai' => $mulai,
+                'waktu_selesai' => $selesai,
+            ]));
+
+        $post('2027-03-10 17:59:00', '2027-03-10 19:00:00')
             ->assertStatus(422)
-            ->assertJsonPath('errors.waktu_mulai.0',
-                'Waktu tampil harus berada dalam jadwal event (10-03-2027 18:00 s.d. 10-03-2027 23:00).');
+            ->assertJsonPath('errors.waktu_mulai.0', 'Waktu mulai tidak boleh lebih awal dari mulainya event (10-03-2027 18:00).')
+            ->assertJsonMissingPath('errors.waktu_selesai');
+        $post('2027-03-10 22:30:00', '2027-03-10 23:01:00')
+            ->assertStatus(422)
+            ->assertJsonPath('errors.waktu_selesai.0', 'Waktu selesai tidak boleh melewati akhir event (10-03-2027 23:00).')
+            ->assertJsonMissingPath('errors.waktu_mulai');
+        $post('2027-03-11 19:00:00', '2027-03-11 20:00:00')
+            ->assertStatus(422)
+            ->assertJsonPath('errors.waktu_mulai.0', 'Waktu mulai harus sebelum event berakhir (10-03-2027 23:00).');
+
+        $post('2027-03-10 18:00:00', '2027-03-10 23:00:00')->assertCreated();
+    }
+
+    public function test_artist_name_rejects_symbols_but_accepts_numbers(): void
+    {
+        $post = fn (string $nama) => $this->actingAs($this->organizer, 'api')
+            ->postJson("/api/events/{$this->event->id_event}/lineups", $this->payload(['nama_artis' => $nama]));
+
+        foreach (str_split('!@#$%^&*()') as $symbol) {
+            $post("Band{$symbol}")
+                ->assertStatus(422)
+                ->assertJsonPath('errors.nama_artis.0', 'Nama artis tidak boleh memakai simbol !@#$%^&*().');
+        }
+
+        $post("Maliq n D'Essentials 21")->assertCreated();
     }
 
     public function test_lineup_cannot_overlap_on_same_stage(): void

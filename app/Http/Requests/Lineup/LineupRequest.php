@@ -4,6 +4,7 @@ namespace App\Http\Requests\Lineup;
 
 use App\Models\Event;
 use App\Models\Lineup;
+use App\Rules\WithoutSymbols;
 use App\Support\ApiResponse;
 use Carbon\Carbon;
 use Illuminate\Contracts\Validation\Validator;
@@ -43,7 +44,7 @@ class LineupRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama_artis' => ['required', 'string', 'max:100'],
+            'nama_artis' => ['required', 'string', 'max:100', new WithoutSymbols],
             'genre' => ['required', 'string', 'max:50'],
             'panggung' => ['required', 'string', 'max:50'],
             'waktu_mulai' => ['required', 'date'],
@@ -66,13 +67,18 @@ class LineupRequest extends FormRequest
                 $mulai = Carbon::parse($this->input('waktu_mulai'));
                 $selesai = Carbon::parse($this->input('waktu_selesai'));
 
-                if ($mulai->lt($event->tanggal_mulai) || $selesai->gt($event->tanggal_selesai)) {
-                    $validator->errors()->add('waktu_mulai', sprintf(
-                        'Waktu tampil harus berada dalam jadwal event (%s s.d. %s).',
-                        $event->tanggal_mulai->format('d-m-Y H:i'),
-                        $event->tanggal_selesai->format('d-m-Y H:i'),
-                    ));
+                $mulaiEvent = $event->tanggal_mulai->format('d-m-Y H:i');
+                $akhirEvent = $event->tanggal_selesai->format('d-m-Y H:i');
 
+                if ($mulai->lt($event->tanggal_mulai)) {
+                    $validator->errors()->add('waktu_mulai', "Waktu mulai tidak boleh lebih awal dari mulainya event ({$mulaiEvent}).");
+                } elseif ($mulai->gte($event->tanggal_selesai)) {
+                    $validator->errors()->add('waktu_mulai', "Waktu mulai harus sebelum event berakhir ({$akhirEvent}).");
+                }
+                if ($selesai->gt($event->tanggal_selesai)) {
+                    $validator->errors()->add('waktu_selesai', "Waktu selesai tidak boleh melewati akhir event ({$akhirEvent}).");
+                }
+                if ($validator->errors()->hasAny(['waktu_mulai', 'waktu_selesai'])) {
                     return;
                 }
 
